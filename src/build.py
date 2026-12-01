@@ -53,7 +53,8 @@ body.orig .fst{display:none}
 .cs section.nos h3{color:#b45309}
 :root[data-theme=dark] .cs section.nos h3{color:#fbbf24}
 .eqs .eqr{font-size:15px}.eqp{margin:12px 0 4px;font-size:14px}h4.eqt{font:600 17px system-ui;text-transform:none;letter-spacing:0;color:var(--ink);margin:4px 0 8px}
-.eqinv{display:grid;grid-template-columns:1fr 110px;gap:10px;align-items:center}.eqinv figure{margin:0}
+.eqinv figure{margin:8px 0 0}
+.eqb figure.eqf svg.dg{max-width:300px!important}.eqb figure.eqf svg.dg text{font-size:12px}.eqb figure.eqf img.orig{max-width:300px}
 ul.chk{list-style:none;padding-left:0}ul.chk li:before{content:"☐ ";color:var(--acc)}
 </style>'''
 kcss = open(B + 'katex_css.html').read()

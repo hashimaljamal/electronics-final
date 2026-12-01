@@ -189,7 +189,7 @@ CHEAT = r'''
 EQ = r'''<section class="eqs"><div class="eqr">$V_{OV}=V_{GS}-V_t$</div>
 <div class="eqr">In the saturation mode, $i_D=\frac12k_n'\left(\frac WL\right)(V_{OV})^2$</div>
 <div class="eqr">In the triode mode, $i_D=k_n'\left(\frac WL\right)\left[(V_{OV})v_{DS}-\frac12v_{DS}^2\right]$</div>
-<p class="eqp">Small signal equivalent circuit,</p><img class="eqi" src="{{src:eq_ss}}" alt="Π-Model and T-Model">
+<p class="eqp">Small signal equivalent circuit,</p><img class="eqi" src="{{src:eq_pi}}" alt="Π-Model"><img class="eqi" src="{{src:eq_t}}" alt="T-Model">
 <div class="eqr">$r_o=\dfrac{1}{\lambda\,I_D}$</div>
 <div class="eqr">$g_m=k_n'\left(\dfrac WL\right)(V_{OV})=\sqrt{2k_n'\left(\dfrac WL\right)I_D}=\dfrac{2I_D}{(V_{OV})}$</div></section>
 <section class="eqs"><h4 class="eqt">CMOS Inverter</h4><div class="eqinv"><div><div class="eqr">$V_{IL}=\dfrac18(3V_{DD}+2V_t)$</div><div class="eqr">$V_{IH}=\dfrac18(5V_{DD}-2V_t)$</div><div class="eqr">$P=C_LfV_{DD}^2$</div></div><img class="eqi" src="{{src:eq_inv}}" alt="CMOS inverter"></div></section>'''

@@ -100,7 +100,7 @@ function piM(x,y,ro,lab=true){let r=Gs('gs',TERM(x,y,'G','middle',-10,4)+P(`M${x
  return r}
 function tM(x,y,ro,lb='gm·vgs'){let r=TERM(x+50,y,'D','middle',0,-8)+P(`M${x+50} ${y+3}V${y+18}`)+D(x+50,y+18)+P(`M${x+50} ${y+18}V${y+30}`)+Gs('dep',DEP(x+50,y+42,lb))+P(`M${x+50} ${y+54}V${y+72}`)+D(x+50,y+72);
  r+=TERM(x,y+72,'G','middle',-10,4)+P(`M${x+3} ${y+72}H${x+50}`)+Gs('gm1',rv(x+50,y+72,y+128,'1/gm')+PM(x+40,y+90,'+')+X(x+36,y+104,'vgs','','end')+PM(x+40,y+122,'−'))+D(x+50,y+128);
- if(ro)r+=Gs('ro',P(`M${x+50} ${y+18}H${x+100}M${x+50} ${y+128}H${x+100}`)+rv(x+100,y+18,y+128,'ro'));
+ if(ro)r+=Gs('ro',P(`M${x+50} ${y+18}H${x+118}M${x+50} ${y+128}H${x+118}`)+rv(x+118,y+18,y+128,'ro'));
  r+=P(`M${x+50} ${y+128}V${y+142}`)+TERM(x+50,y+145,'S','middle',0,18);
  return r}
 
@@ -160,7 +160,8 @@ const FIG={
  cd:cdAmp(),a_cdb:cdAmp({bias:true}),
  pi:[Gs('pa',piM(20,30,false)+X(80,184,'(a) no ro','m','middle'))+Gs('pb',piM(200,30,true)+X(280,184,'(b) with ro','m','middle')),400,192],
  tm:[Gs('ta',tM(20,30,true)+X(70,210,'(a)','m','middle'))+Gs('tb',tM(190,30,true,'i')+X(240,210,'(b)','m','middle')),330,216],
- eq_ss:[Gs('pi',piM(16,60,true)+X(90,205,'Π-Model','','middle'))+Gs('t',tM(220,20,true)+X(270,205,'T-Model','','middle')),360,214],
+ eq_pi:[Gs('pi',piM(34,30,true))+X(112,182,'Π-Model','','middle'),220,190],
+ eq_t:[Gs('t',tM(56,22,true))+X(106,210,'T-Model','','middle'),220,216],
  csac:(()=>{let r=Gs('sig',VAC(40,110,'vsig')+P('M40 99V60')+rh(40,110,60,'Rsig'))+P('M110 60H215')+Gs('rin',rv(130,60,160,'RG1',-10)+rv(170,60,160,'RG2',-10)+D(130,60)+D(170,60)+X(150,192,'Rin = RG1 ‖ RG2','ta','middle'))+Gs('gs',`<circle cx="215" cy="60" r="2.4"/>`+X(215,44,'G','ta','middle')+PM(215,82,'+')+X(222,114,'vgs')+PM(215,142,'−')+`<circle cx="215" cy="160" r="2.4"/>`)+P('M40 121V160H430M280 60H430M280 60V86M280 134V160')+Gs('dep',DEP(280,110,'gm·vgs'))+Gs('ro',rv(350,60,160,'ro'))+Gs('rd',rv(390,60,160,'RD'))+Gs('rl',rv(430,60,160,'RL'))+Gs('out',P('M430 60H456')+OUT(459,60,'vo'))+[280,350,390].map(x=>D(x,60)+D(x,160)).join('')+X(280,44,'D','ta','middle')+X(280,186,'S at ac ground','m','middle')+GND(150,160)+Gs('rol',X(390,192,'Ro = ro ‖ RD','ta','middle'));return[r,500,204]})(),
  sf:(()=>{let r=Gs('sig',VAC(40,120,'vsig')+P('M40 109V60')+rh(40,110,60,'Rsig'))+P('M110 60H170')+D(130,60)+Gs('rin',rv(130,60,200,'R1‖R2',-10))+Gs('gs',`<circle cx="172" cy="60" r="2.4"/>`+X(172,46,'G','ta','middle')+PM(180,84,'+')+X(186,104,'vgs')+PM(180,124,'−'))+P('M172 62V70M172 120V140H250')+P('M250 30V83M250 107V140')+Gs('dep',DEP(250,95,'gm·vgs'))+X(256,22,'D at ac ground','m')+P('M250 30H330')+Gs('ro',rv(330,30,140,'ro'))+P('M250 140H380')+D(250,140)+D(330,140)+X(244,158,'S','ta','end')+D(380,140)+Gs('rs',rv(380,140,200,'Rs'))+Gs('out',P('M380 140H410')+OUT(413,140,'vo'))+P('M40 131V200H380')+GND(200,200);return[r,450,226]})(),
  cfg:(()=>{const a=csAmp({bias:false,rs:false,byp:false,cc:false,rl:false,n:{rsig:'Rsig'}}),b=cgAmp(),c=cdAmp();return[`<g transform="scale(.62)">${a[0]}</g><g transform="translate(${a[1]*.62},0) scale(.62)">${b[0]}</g><g transform="translate(${(a[1]+b[1])*.62},0) scale(.62)">${c[0]}</g>`+X(a[1]*.31,182,'(a) common source','ta','middle')+X(a[1]*.62+b[1]*.31,182,'(b) common gate','ta','middle')+X((a[1]+b[1])*.62+c[1]*.31,182,'(c) common drain','ta','middle'),(a[1]+b[1]+c[1])*.62,192]})(),
