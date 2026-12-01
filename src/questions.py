@@ -259,7 +259,7 @@ q(k='c5', t='Design Y = NOT[A(B+C)]', part='c', src='class', ref='Rec 23 · 31:2
          r'''Total: 6 transistors (3 NMOS, 3 PMOS)'''],
   a=r'''PDN: $A$ series $(B\|C)$ · PUN: $A\parallel(B\text{ series }C)$''')
 
-q(k='c6', t='Read a PUN: A series (B‖C‖D)', part='c', src='slides', ref='Slide 20', tags=['Logic gates'], img=['pun3'],
+q(k='c6', t='Read a PUN: A series (B‖C‖D)', part='c', src='class', ref='Rec 23 · 31:30 · slide 20', tags=['Logic gates'], img=['pun3'],
   q=r'''A PUN has $Q_A$ from $V_{DD}$, then $Q_B$, $Q_C$, $Q_D$ in parallel down to Y. Find $Y$ and draw the matching PDN.''',
   steps=[r'''PMOS conducts when its input is 0, so a PUN reads in complemented inputs: series = AND, parallel = OR.''',
          r'''$Y=\bar A(\bar B+\bar C+\bar D)$''',
