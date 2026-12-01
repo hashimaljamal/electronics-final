@@ -186,6 +186,10 @@ CHEAT = r'''
 </div>
 '''
 
-EQ = r'''<section><h4>MOSFET</h4><div class="eqr">$V_{OV}=V_{GS}-V_t$</div><h5>In the saturation mode</h5><div class="eqr">$i_D=\tfrac12k_n'\left(\tfrac WL\right)(V_{OV})^2$</div><h5>In the triode mode</h5><div class="eqr">$i_D=k_n'\left(\tfrac WL\right)\left[(V_{OV})v_{DS}-\tfrac12v_{DS}^2\right]$</div></section>
-<section><h4>Small-signal equivalent circuit</h4><img class="eqi" src="{{src:pi}}" alt="Pi model"><img class="eqi" src="{{src:tm}}" alt="T model"><div class="eqr">$r_o=\dfrac1{\lambda I_D}$</div><div class="eqr">$g_m=k_n'\left(\tfrac WL\right)(V_{OV})=\sqrt{2k_n'\left(\tfrac WL\right)I_D}=\dfrac{2I_D}{(V_{OV})}$</div></section>
-<section><h4>CMOS inverter</h4><div class="eqr">$V_{IL}=\tfrac18(3V_{DD}+2V_t)$</div><div class="eqr">$V_{IH}=\tfrac18(5V_{DD}-2V_t)$</div><div class="eqr">$P=C_LfV_{DD}^2$</div></section>'''
+EQ = r'''<section class="eqs"><div class="eqr">$V_{OV}=V_{GS}-V_t$</div>
+<div class="eqr">In the saturation mode, $i_D=\frac12k_n'\left(\frac WL\right)(V_{OV})^2$</div>
+<div class="eqr">In the triode mode, $i_D=k_n'\left(\frac WL\right)\left[(V_{OV})v_{DS}-\frac12v_{DS}^2\right]$</div>
+<p class="eqp">Small signal equivalent circuit,</p><img class="eqi" src="{{src:eq_ss}}" alt="Π-Model and T-Model">
+<div class="eqr">$r_o=\dfrac{1}{\lambda\,I_D}$</div>
+<div class="eqr">$g_m=k_n'\left(\dfrac WL\right)(V_{OV})=\sqrt{2k_n'\left(\dfrac WL\right)I_D}=\dfrac{2I_D}{(V_{OV})}$</div></section>
+<section class="eqs"><h4 class="eqt">CMOS Inverter</h4><div class="eqinv"><div><div class="eqr">$V_{IL}=\dfrac18(3V_{DD}+2V_t)$</div><div class="eqr">$V_{IH}=\dfrac18(5V_{DD}-2V_t)$</div><div class="eqr">$P=C_LfV_{DD}^2$</div></div><img class="eqi" src="{{src:eq_inv}}" alt="CMOS inverter"></div></section>'''

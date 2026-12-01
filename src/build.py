@@ -40,6 +40,8 @@ figure.ph figcaption{font-size:13px;color:#56626e;margin-top:6px;text-align:cent
 .cs section.nos h3{color:#b45309}
 :root[data-theme=dark] .cs section.nos h3{color:#fbbf24}
 .eqi{display:block;width:100%;background:#fff;border-radius:8px;margin:6px 0}
+.eqs .eqr{font-size:15px}.eqp{margin:12px 0 4px;font-size:14px}h4.eqt{font:600 17px system-ui;text-transform:none;letter-spacing:0;color:var(--ink);margin:4px 0 8px}
+.eqinv{display:grid;grid-template-columns:1fr 110px;gap:10px;align-items:center}.eqinv .eqi{padding:4px}
 ul.chk{list-style:none;padding-left:0}ul.chk li:before{content:"☐ ";color:var(--acc)}
 </style>'''
 kcss = open(B + 'katex_css.html').read()
@@ -58,7 +60,7 @@ body = f'''</head><body>
 </main>
 <footer>Sources: lecture recordings 18–24, Lecture 8 and 9 slides, HW5, ADS Assignment 4 and the previous final. Practice tab: ← → step through the working, Shift + ← → change question, E opens the equation sheet.</footer>
 <button id="eqtab" aria-controls="eq" aria-expanded="false" title="Equation sheet (E)"><span class="es">Σ</span><span class="et">Equations</span></button>
-<aside id="eq" aria-label="Equation sheet" aria-hidden="true"><div class="eqh"><div><b>Equation sheet</b><span>Given in the final<span class="eqk"> · press E to toggle</span></span></div><button class="eqx" aria-label="Close equation sheet">×</button></div><div class="eqb">{figs(EQ)}</div></aside>
+<aside id="eq" aria-label="Equation sheet" aria-hidden="true"><div class="eqh"><div><b>Electronics I (ELE 241) Final Exam Equations</b><span>Given in the final<span class="eqk"> · press E to toggle</span></span></div><button class="eqx" aria-label="Close equation sheet">×</button></div><div class="eqb">{figs(EQ)}</div></aside>
 '''
 data = '<script>const QS=' + json.dumps(Q, ensure_ascii=False) + ';const IMG=' + json.dumps(IMG) + ';</script>'
 html = head + css + extra + kcss + body + kjs + data + '<script>' + app + '</script></body></html>'
