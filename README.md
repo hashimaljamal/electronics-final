@@ -12,4 +12,4 @@ Sources: lecture recordings 18–24, Lecture 8 and 9 slides, HW5, ADS Assignment
 ## Files
 - `index.html`: the whole site in one file (KaTeX and images embedded)
 - `sw.js`, `manifest.webmanifest`, icons: offline app support. Bump `VERSION` in `sw.js` after changing `index.html`.
-- `src/`: sources. Edit `questions.py` (practice) or `content.py` (lessons, summary, cheat sheet), then run `python3 src/build.py` to regenerate `index.html`.
+- `src/`: sources. `draw.js` draws every circuit and graph (the originals stay in `src/img/` for the "Original images" toggle). Edit `questions.py` (practice) or `content.py` (lessons, summary, cheat sheet), then run `python3 src/build.py` to regenerate `index.html`.

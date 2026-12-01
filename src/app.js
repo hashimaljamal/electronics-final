@@ -1,9 +1,10 @@
 const KX=el=>{if(typeof renderMathInElement=='function')renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,strict:'ignore'})};
 const $=id=>document.getElementById(id);
 const PART={a:'Amplifiers',c:'CMOS'},SRCN={class:'In class',slides:'Slides',hw:'Homework',prev:'Previous final'},PRS={new:'Not started',rev:'Review',got:'Got it'};
-const fig=(k,cap)=>`<figure class="ph"><img src="${IMG[k]}" alt="${cap||k}" loading="lazy">${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`;
+const fig=(k,cap)=>`<figure class="ph${FIG[k]?'':' only'}">${SVG(k)}<img class="orig" src="${IMG[k]}" alt="original">${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`;
 
-document.querySelectorAll('img[data-k]').forEach(i=>i.src=IMG[i.dataset.k]);
+document.querySelectorAll('figure[data-f]').forEach(f=>{const k=f.dataset.f;f.insertAdjacentHTML('afterbegin',SVG(k)+`<img class="orig" src="${IMG[k]}" alt="original">`);if(!FIG[k])f.classList.add('only')});
+{const cb=$('origcb'),set=o=>{document.body.classList.toggle('orig',o);cb.checked=o;try{localStorage.forig=o?1:''}catch(e){}};let o0;try{o0=!!localStorage.forig}catch(e){}set(o0);cb.onchange=()=>set(cb.checked)}
 /* tabs */
 const tabs=[...document.querySelectorAll('.tabs button')];
 function showTab(t){tabs.forEach(b=>b.classList.toggle('on',b.dataset.t==t));document.querySelectorAll('.tab').forEach(x=>x.hidden=x.id!=t);try{localStorage.ftab=t}catch(e){}scrollTo(0,0)}

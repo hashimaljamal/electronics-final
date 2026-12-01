@@ -281,7 +281,7 @@ q(k='c8', t='CMOS XOR', part='c', src='slides', ref='Slide 16 · Fig 14.10 (not 
          r'''Two inverters (not shown) make $\bar A$ and $\bar B$; here the PUN and PDN are not duals of each other.'''],
   a=r'''PUN: two series pairs in parallel · PDN: $AB\parallel\bar A\bar B$ · needs $\bar A$, $\bar B$''')
 
-q(k='p3', t='Exam Q3 · Design Y = NOT[A(B+C)+D]', part='c', src='prev', ref='Previous final · Q3 (10%)', tags=['Logic gates'], img=[],
+q(k='p3', t='Exam Q3 · Design Y = NOT[A(B+C)+D]', part='c', src='prev', ref='Previous final · Q3 (10%)', tags=['Logic gates'], img=['q3'],
   q=r'''Design the CMOS circuit to realise $Y=\overline{A(B+C)+D}$.''',
   steps=[r'''PDN from $\overline Y=A(B+C)+D$: [$Q_A$ series ($Q_B\|Q_C$)] in parallel with $Q_D$''',
          r'''$Y=\overline{A(B+C)}\cdot\bar D=(\bar A+\bar B\bar C)\,\bar D$''',
@@ -313,7 +313,7 @@ q(k='i2', t='Derive the transition voltage Vit', part='c', src='class', ref='Rec
   a=r'''$V_{it}=\dfrac{V_{DD}-|V_{tp}|+\sqrt{\frac{k_n}{k_p}}\,V_{tn}}{1+\sqrt{\frac{k_n}{k_p}}}$''',
   watch=[r'''Matched ($r=1$) and $V_{tn}=|V_{tp}|$ gives $V_{it}=V_{DD}/2$.'''])
 
-q(k='p5', t='Exam Q5 · CMOS inverter (VDD = 3.3 V)', part='c', src='prev', ref='Previous final · Q5 (30%)', tags=['Inverter'], img=['inv'],
+q(k='p5', t='Exam Q5 · CMOS inverter (VDD = 3.3 V)', part='c', src='prev', ref='Previous final · Q5 (30%)', tags=['Inverter'], img=['inv','p5vtc'],
   q=r'''$V_{tn}=1$ V, $V_{tp}=-1$ V, $V_{DD}=3.3$ V, $k_n'=k_p'=40$ µA/V², $(W/L)_n=(W/L)_p=2$. (A) $Y$ when $X=0$; (B) $Y$ when $X=1.2$ V; (C) $Y$ when $X=V_{DD}$; (D) derive $X_t$; (E) calculate $X_t$; (F) noise margins; (G) sketch the VTC; (H) what happens to $X_t$ if $(W/L)_n>(W/L)_p$?''',
   steps=[r'''(A) NMOS off, PMOS on: $Y=V_{DD}=3.3$ V''',
          r'''(B) $X=1.2>V_{tn}$: NMOS saturation, PMOS triode. $k_n=k_p=80$ µA/V². $\tfrac12(0.2)^2=1.1\,u-\tfrac12u^2$ with $u=V_{SD}=3.3-Y$''',
