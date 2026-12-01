@@ -1,5 +1,5 @@
 // Offline cache for the ELE241 final study guide. Bump VERSION when you upload a new index.html.
-const VERSION = 'ele241-final-v6';
+const VERSION = 'ele241-final-v7';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

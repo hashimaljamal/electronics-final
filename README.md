@@ -7,7 +7,7 @@ Study site for the ELE 241 final (MOSFET amplifiers, CMOS logic, CMOS inverter),
 - **Summary** and **Cheat sheet** (with what is *not* on the equation sheet)
 - Equation sheet drawer (press **E**), progress tracking, dark mode, works offline (installable)
 
-Sources: lecture recordings 18–24, Lecture 8 and 9 slides, HW5, ADS Assignment 4 and the previous final.
+Sources: lecture recordings 18–24 and their transcripts, Lecture 8 and 9 slides, HW5, ADS Assignment 4 and the previous final.
 
 ## Files
 - `index.html`: the whole site in one file (KaTeX and images embedded)

@@ -35,16 +35,15 @@ q(k='b3', t='Current mirror', part='a', src='class', ref='Rec 18 · 25:00', tags
   a=r'''$I_2=I_1\,\dfrac{(W/L)_2}{(W/L)_1}$''')
 
 # ---------------- PART A · SMALL SIGNAL ----------------
-q(k='a1', t='5 mV signal on the VTC', part='a', src='class', ref='Rec 19 · 15:30', tags=['Small-signal'], img=['a_5mv','ssq'],
-  q=r'''$V_{DD}=5$ V, $R_D=1$ kΩ, $V_t=0.8$ V, $k_n'(W/L)=1$ mA/V². The gate is biased at $V_{GS}=1$ V with a $5$ mV $\sin\omega t$ signal on top (the board shows the gate swinging 0.995 V to 1.005 V). Find the Q-point, $g_m$, the gain and the output signal.<br><small class="mut">The circuit and the 0.995–1.005 V swing are from the board; the numbers below are worked from them.</small>''',
-  steps=[r'''Q-point: $V_{OV}=1-0.8=0.2$ V, $I_D=\tfrac12(1\text{m})(0.2)^2=0.02$ mA''',
-         r'''$V_{DS}=5-0.02\text{m}\times1\text{k}=4.98$ V $>V_{OV}$ ✓ saturation (just past point A of the VTC)''',
-         r'''$g_m=k_n'(W/L)V_{OV}=1\text{m}\times0.2=0.2$ mA/V''',
-         r'''$A_v=-g_mR_D=-0.2$ V/V''',
-         r'''$v_o=-0.2\times5\sin\omega t$ mV $=-1\sin\omega t$ mV, inverted'''],
-  a=r'''$I_D=0.02$ mA, $V_{DS}=4.98$ V, $A_v=-0.2$, $v_o=-1\sin\omega t$ mV''',
-  watch=[r'''Biased near cutoff the slope of the VTC is tiny, so the gain is tiny. Bias Q in the middle of segment A–B for real gain.'''])
-
+q(k='a1', t='Why biasing? 5 mV straight into the gate', part='a', src='class', ref='Rec 19 · 12:50', tags=['Small-signal'], img=['a_5mv','ssq'],
+  q=r'''An NMOS amplifier with $V_{DD}=5$ V, $R_D=1$ kΩ, $V_t=0.8$ V, $k_n'(W/L)=1$ mA/V². A 5 mV $\sin\omega t$ signal is applied <b>directly</b> to the gate, with no DC. What happens, and how does biasing fix it?''',
+  steps=[r'''With only the signal at the gate, $v_{GS}$ never goes above 5 mV, far below $V_t=0.8$ V. The transistor stays in <b>cutoff</b>.''',
+         r'''No drain current flows, so $v_O=V_{DD}=5$ V the whole time. Nothing is amplified.''',
+         r'''Biasing: add a DC voltage in series with the signal (the professor's "helping hand"), e.g. $V_{GS}=1$ V. The gate now swings between 0.995 V and 1.005 V.''',
+         r'''That is always above $V_t=0.8$ V, so the transistor stays on (saturation) through the whole cycle: the Q-point sits on the steep part of the VTC and the signal can be amplified.''',
+         r'''<i>Going further (not done in class):</i> $V_{OV}=0.2$ V, $I_D=0.02$ mA, $g_m=0.2$ mA/V, $A_v=-g_mR_D=-0.2$, so $v_o\approx-1\sin\omega t$ mV. Q is very close to cutoff, which is why this gain is tiny.'''],
+  a=r'''Unbiased, the 5 mV signal cannot switch the MOSFET on ($V_t=0.8$ V), so $v_O$ stays at 5 V. Biasing adds DC so the gate stays above $V_t$ and the transistor can amplify.''',
+  watch=[r'''From the lecture: if asked why we bias an amplifier, say it is to overcome the threshold voltage needed to switch the transistor on, by adding DC to the AC input.'''])
 q(k='a2', t='Deriving gm (small-signal)', part='a', src='class', ref='Rec 19 · 35:00', tags=['Small-signal'], img=['pi'],
   q=r'''Write $v_{GS}=V_{GS}+v_{gs}$ and show that the drain current splits into a DC part and a small-signal part $i_d=g_mv_{gs}$. Give three forms of $g_m$.''',
   steps=[r'''$i_D=\tfrac12k_n'\tfrac WL(V_{GS}+v_{gs}-V_t)^2$''',
@@ -184,16 +183,19 @@ q(k='h25', t='HW 6.25 · T-model with RS', part='a', src='hw', ref='HW5', tags=[
          r'''Check: $R_S=0$ gives $-g_mR_D$ ✓'''],
   a=r'''$\dfrac{v_s}{v_i}=\dfrac{g_mR_S}{1+g_mR_S}$, $\dfrac{v_d}{v_i}=-\dfrac{g_mR_D}{1+g_mR_S}$''')
 
-q(k='s2', t='Common-gate amplifier', part='a', src='slides', ref='Slide 28 · Fig 6.39 · class circuit Rec 21 · 54:40', tags=['CG / CD'], img=['cg','a_cgb'],
-  q=r'''Signal into the source, gate at ac ground, output at the drain. Using the T-model find $R_{in}$, $A_v=v_o/v_{sig}$ and $R_o$.''',
-  steps=[r'''Looking into the source: $R_{in}=1/g_m$ (small). With the class bias circuit: $R_{in}=R_S\|\tfrac1{g_m}$''',
-         r'''$v_i=v_{sig}\dfrac{R_{in}}{R_{in}+R_{sig}}$; the current $i=-v_i g_m$ leaves the source and the same $i$ flows in the drain''',
-         r'''$v_o=g_mv_i(R_D\|R_L)$, so $\dfrac{v_o}{v_i}=+g_m(R_D\|R_L)$ (non-inverting)''',
-         r'''$A_v=\dfrac{R_{in}}{R_{in}+R_{sig}}\,g_m(R_D\|R_L)$''',
-         r'''$R_o=R_D$'''],
-  a=r'''$R_{in}=1/g_m$, $A_v=\dfrac{R_{in}}{R_{in}+R_{sig}}g_m(R_D\|R_L)$ (positive), $R_o=R_D$''',
-  watch=[r'''Low $R_{in}$: CG loses a lot of signal if $R_{sig}$ is large.'''])
-
+q(k='s2', t='Common-gate amplifier: Rin, Av, Ro, Ai', part='a', src='class', ref='Rec 21 · 54:40 (take-home) · slide 28', tags=['CG / CD'], img=['a_cgb','cg'],
+  q=r'''Class circuit: gate biased by $R_{G1},R_{G2}$ and bypassed to ground by $C_G$; signal $v_{sig}$ with $R_{sig}$ coupled by $C_1$ into the source; $R_S$ from source to ground; $R_D$ to $V_{DD}$; load $R_L$ through $C_2$. Take $\lambda=0$. Derive $R_{in}$, $A_v=v_o/v_{sig}$, $R_o$ and $A_i$.''',
+  steps=[r'''ac circuit: $V_{DD}\to$ ground, short $C_G$, $C_1$, $C_2$. The gate is at ac ground. Use the T-model: $1/g_m$ between the source and the grounded gate.''',
+         r'''$R_{in}$ (seen by the source after $R_{sig}$): $R_S$ in parallel with $1/g_m$, so $R_{in}=R_S\parallel\dfrac1{g_m}$''',
+         r'''Input divider: $v_i=v_{sig}\dfrac{R_{in}}{R_{in}+R_{sig}}$''',
+         r'''Gate grounded, so $v_{gs}=-v_i$. The drain current $g_mv_{gs}=-g_mv_i$ flows in $R_D\parallel R_L$: $v_o=g_mv_i(R_D\parallel R_L)$, positive, so CG is <b>non-inverting</b>.''',
+         r'''$A_v=\dfrac{v_o}{v_{sig}}=g_m(R_D\parallel R_L)\dfrac{R_{in}}{R_{in}+R_{sig}}$''',
+         r'''$R_o$: set $v_{sig}=0$ and look back from $R_L$: the drain is a current source ($r_o=\infty$) in parallel with $R_D$, so $R_o=R_D$''',
+         r'''$A_i=\dfrac{v_o/R_L}{v_{sig}/(R_{sig}+R_{in})}=A_v\dfrac{R_{sig}+R_{in}}{R_L}=g_m(R_D\parallel R_L)\dfrac{R_{in}}{R_L}$'''],
+  a=r'''$R_{in}=R_S\|\frac1{g_m}$ · $A_v=+g_m(R_D\|R_L)\frac{R_{in}}{R_{in}+R_{sig}}$ · $R_o=R_D$ · $A_i=g_m(R_D\|R_L)\frac{R_{in}}{R_L}$''',
+  watch=[r'''The professor (Rec 21): the final's long amplifier problem "can be common source, common gate or common drain". CG and CD were set as take-home problems.''',
+         r'''Low $R_{in}$: CG loses most of the signal if $R_{sig}$ is large.''',
+         r'''Slide 28 version (no bias resistors): drop $R_S$ and $R_L$: $R_{in}=1/g_m$, $A_v=g_mR_D\frac{1/g_m}{1/g_m+R_{sig}}=\frac{R_D}{R_{sig}+1/g_m}$.'''])
 q(k='h82', t='HW 6.82 · CG amplifier numbers', part='a', src='hw', ref='HW5', tags=['CG / CD'], img=['cg'],
   q=r'''CG amplifier: $g_m=5$ mA/V, $R_D=R_L=5$ kΩ, $R_{sig}=250$ Ω. Find $R_{in}$ and the overall gain. By what factor must $I_D$ change so that $R_{in}=R_{sig}$?''',
   steps=[r'''$R_{in}=1/g_m=200$ Ω''',
@@ -202,15 +204,18 @@ q(k='h82', t='HW 6.82 · CG amplifier numbers', part='a', src='hw', ref='HW5', t
          r'''$g_m\propto\sqrt{I_D}$, so $I_D$ must change by $0.8^2=0.64$'''],
   a=r'''$R_{in}=200$ Ω, $G_v=5.56$ V/V, $I_D\times0.64$''')
 
-q(k='s3', t='Common-drain (source follower)', part='a', src='slides', ref='Slides 30–31 · Fig 6.42 · class circuit Rec 21 · 57:10', tags=['CG / CD'], img=['cd','a_cdb','sf'],
-  q=r'''Signal into the gate, output at the source across $R_L$, drain at ac ground. Find $R_{in}$, $A_v$ and $R_o$.''',
-  steps=[r'''No gate current: $R_{in}=\infty$ (with the class bias: $R_{G1}\|R_{G2}$)''',
-         r'''T-model: $v_i$ across $1/g_m$ in series with $R_L$: $\dfrac{v_o}{v_i}=\dfrac{R_L}{R_L+1/g_m}$ (just under 1, non-inverting)''',
-         r'''With $r_o$ and the class $R_S$: replace $R_L$ by $R_S\|R_L\|r_o$''',
-         r'''$A_v=\dfrac{R_{in}}{R_{in}+R_{sig}}\cdot\dfrac{R_S\|R_L\|r_o}{(R_S\|R_L\|r_o)+1/g_m}$''',
-         r'''Looking into the source with $v_{sig}=0$: $R_o=\tfrac1{g_m}\|R_S\|r_o\approx1/g_m$ (small)'''],
-  a=r'''$R_{in}$ high, $A_v=\dfrac{R_L}{R_L+1/g_m}\lesssim1$, $R_o\approx1/g_m$ (low): a buffer''')
-
+q(k='s3', t='Common-drain (source follower): Rin, Av, Ro, Ai', part='a', src='class', ref='Rec 21 · 57:10 (take-home) · slides 30–31', tags=['CG / CD'], img=['a_cdb','sf'],
+  q=r'''Class circuit: gate biased by $R_{G1},R_{G2}$, signal $v_{sig}$ with $R_{sig}$ coupled by $C_1$ into the gate; drain straight to $V_{DD}$; $R_S$ from source to ground; load $R_L$ through $C_2$ at the source. Take $\lambda=0$. Derive $R_{in}$, $A_v$, $R_o$ and $A_i$.''',
+  steps=[r'''ac circuit: $V_{DD}\to$ ground, so the drain is at ac ground; short $C_1$, $C_2$. Use the T-model: $1/g_m$ from the gate node to the source.''',
+         r'''No gate current: $R_{in}=R_{G1}\parallel R_{G2}$''',
+         r'''Input divider: $v_i=v_{sig}\dfrac{R_{in}}{R_{in}+R_{sig}}$''',
+         r'''$v_i$ drives $1/g_m$ in series with $R_S\parallel R_L$: $\dfrac{v_o}{v_i}=\dfrac{R_S\parallel R_L}{(R_S\parallel R_L)+1/g_m}$, just under 1 and non-inverting''',
+         r'''$A_v=\dfrac{R_{in}}{R_{in}+R_{sig}}\cdot\dfrac{R_S\parallel R_L}{(R_S\parallel R_L)+1/g_m}$''',
+         r'''$R_o$: set $v_{sig}=0$ (gate at ground) and look into the source: $R_o=R_S\parallel\dfrac1{g_m}$ (add $\parallel r_o$ if $\lambda\ne0$). Small: it is a buffer.''',
+         r'''$A_i=A_v\dfrac{R_{sig}+R_{in}}{R_L}=\dfrac{R_S\parallel R_L}{(R_S\parallel R_L)+1/g_m}\cdot\dfrac{R_{in}}{R_L}$'''],
+  a=r'''$R_{in}=R_{G1}\|R_{G2}$ · $A_v=\frac{R_{in}}{R_{in}+R_{sig}}\frac{R_S\|R_L}{(R_S\|R_L)+1/g_m}\lesssim1$ · $R_o=R_S\|\frac1{g_m}$ · $A_i=A_v\frac{R_{sig}+R_{in}}{R_L}$''',
+  watch=[r'''The final's long amplifier problem can be CS, CG or CD (Rec 21). Practise all three derivations.''',
+         r'''Slide 30 version (no bias, load $R_L$ only): $R_{in}=\infty$, $A_v=\frac{R_L}{R_L+1/g_m}$, $R_o=1/g_m$.'''])
 # ---------------- PART C · CMOS LOGIC ----------------
 q(k='c1', t='NMOS gates with a resistor load', part='c', src='class', ref='Rec 22 · 48:00', tags=['Logic gates'], img=['c_res'],
   q=r'''$V_{DD}=5$ V with a resistor pull-up. Find the truth table and function for (a) $Q_A\parallel Q_B$, (b) $Q_A$ in series with $Q_B$, (c) $Q_A$ in parallel with ($Q_B$ series $Q_C$).''',
@@ -345,7 +350,7 @@ FS = {
  'b1': ['tie q', 'q', 'rs tie', 'q rs', 'q', 'rs'],
  'b2': ['isrc', 'rd vd', 'q', 'gate vs', 'vd vs q'],
  'b3': ['0:q1 r', '0:q1 q2', '0:q1 q2', '0:q2 i2', '1:qr outs'],
- 'a1': ['0:bat sig q', '0:rd out', '0:q', '1:sat q', '1:vin vout'],
+ 'a1': ['0:sig q', '0:rd out', '0:bat sig', '1:sat q', '1:vin vout'],
  'a2': ['pa', 'pa', 'pa', 'pa dep', 'pb dep'],
  'a3': ['rg', 'rs', 'rd', 'cc1', 'cc2 rl', 'cs'],
  'a4': ['1:sig rin gs dep ro rd rl out', '1:rin', '1:dep ro rd rl out', '1:sig rin', '1:sig dep out', '1:ro rd rol', '1:out rl'],
@@ -356,9 +361,9 @@ FS = {
  'h27': ['rg q', 'rs rd', 'q', 'rg sig', 'rd rl q', 'sig out'],
  's1': ['q', 'q rs sig', 'rd out', 'rd rs', 'rd out'],
  'h25': ['q rs', 'rs', 'rd', 'rd'],
- 's2': ['0:sig q', '0:sig', '0:rd out', '0:sig rd out', '0:rd out'],
+ 's2': ['0:gate c1 c2', '0:rs q', '0:sig rs', '0:q rd rl out', '0:sig rd rl out', '0:rd', '0:rl sig'],
  'h82': ['sig q', 'sig rd out', 'sig', 'q'],
- 's3': ['0:q', '0:q rl out', '2:ro rs', '2:sig rin dep rs out', '2:ro rs dep'],
+ 's3': ['0:c1 c2 q', '0:rg', '0:sig rg', '0:q rs rl out', '0:sig rs rl out', '0:rs q', '0:rl sig'],
  'c1': ['i0 i1 i2', 'i0', 'i1', 'i2'],
  'c2': ['pdn', 'pun', 'uA uB y'],
  'c3': ['pdn', 'pun', 'dA dB y'],
