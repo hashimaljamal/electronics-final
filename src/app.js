@@ -1,10 +1,14 @@
 const KX=el=>{if(typeof renderMathInElement=='function')renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,strict:'ignore'})};
 const $=id=>document.getElementById(id);
 const PART={a:'Amplifiers',c:'CMOS'},SRCN={class:'In class',slides:'Slides',hw:'Homework',prev:'Previous final'},PRS={new:'Not started',rev:'Review',got:'Got it'};
-const fig=(k,cap)=>`<figure class="ph${FIG[k]?'':' only'}">${SVG(k)}<img class="orig" src="${IMG[k]}" alt="original">${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`;
+let ORIG=false;try{ORIG=!!localStorage.forig}catch(e){}
+const FTG=()=>`<button class="ftg" type="button" aria-pressed="${ORIG}" title="Switch every figure between the redrawn version and the original slide, board or notes image">${ORIG?'◧ Redrawn':'◨ Original'}</button>`;
+const fig=(k,cap)=>`<figure class="ph${FIG[k]?'':' only'}">${FIG[k]?FTG():''}<span class="fst" hidden></span>${SVG(k)}<img class="orig" src="${IMG[k]}" alt="original image">${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`;
 
-document.querySelectorAll('figure[data-f]').forEach(f=>{const k=f.dataset.f;f.insertAdjacentHTML('afterbegin',SVG(k)+`<img class="orig" src="${IMG[k]}" alt="original">`);if(!FIG[k])f.classList.add('only')});
-{const cb=$('origcb'),set=o=>{document.body.classList.toggle('orig',o);cb.checked=o;try{localStorage.forig=o?1:''}catch(e){}};let o0;try{o0=!!localStorage.forig}catch(e){}set(o0);cb.onchange=()=>set(cb.checked)}
+document.querySelectorAll('figure[data-f]').forEach(f=>{const k=f.dataset.f;f.insertAdjacentHTML('afterbegin',(FIG[k]?FTG():'')+SVG(k)+`<img class="orig" src="${IMG[k]}" alt="original image">`);if(!FIG[k])f.classList.add('only')});
+function setOrig(o){ORIG=o;document.body.classList.toggle('orig',o);document.querySelectorAll('.ftg').forEach(b=>{b.textContent=o?'◧ Redrawn':'◨ Original';b.setAttribute('aria-pressed',o)});try{localStorage.forig=o?1:''}catch(e){}}
+setOrig(ORIG);
+document.addEventListener('click',e=>{const b=e.target.closest('.ftg');if(!b)return;const f=b.closest('figure'),y=f.getBoundingClientRect().top;setOrig(!ORIG);scrollBy(0,f.getBoundingClientRect().top-y)});
 /* tabs */
 const tabs=[...document.querySelectorAll('.tabs button')];
 function showTab(t){tabs.forEach(b=>b.classList.toggle('on',b.dataset.t==t));document.querySelectorAll('.tab').forEach(x=>x.hidden=x.id!=t);try{localStorage.ftab=t}catch(e){}scrollTo(0,0)}
@@ -40,15 +44,26 @@ function show(){const v=$('qv'),q=QL[QI];$('qsel').value=QI;const p=ORD.indexOf(
  <div class="qsn"><button id="sprev" aria-label="Previous step">‹</button><span id="scnt"></span><button id="snext" aria-label="Next step">›</button></div>
  <div class="ans"><b>Final answer</b>${q.a}</div>${q.watch?`<div class="mst"><b>⚠ Watch out</b><ul>${q.watch.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}<button class="qrev" id="qrev">Reveal full solution</button></div></div></div>`;
  KX(v);
- v.querySelectorAll('.qol li').forEach(li=>li.onclick=()=>{if(QM=='s')stepTo(+li.dataset.i)});
+ PIN=0;v.querySelectorAll('.qol li').forEach(li=>{li.onclick=()=>{if(QM!='s')return;const i=+li.dataset.i;PIN=PIN==i?0:i;v.querySelectorAll('.qol li').forEach(x=>x.classList.toggle('cur',+x.dataset.i==PIN));hl(PIN)};li.onmouseenter=()=>{if(QM=='s')hl(+li.dataset.i)}});
+ v.querySelector('.qol').onmouseleave=()=>{if(QM=='s')hl(PIN)};
  $('sprev').onclick=()=>stepTo(SS-1);$('snext').onclick=()=>stepTo(SS+1);$('qrev').onclick=()=>stepTo(QN);
  v.querySelectorAll('.pgb button').forEach(b=>b.onclick=()=>{const p=b.dataset.p;if(PR[k]==p)delete PR[k];else PR[k]=p;prSav();v.querySelectorAll('.pgb button').forEach(x=>x.classList.toggle('on',PR[k]==x.dataset.p));const o=document.querySelector('#qsel option[value="'+QI+'"]');if(o)o.textContent=prI(k)+q.t+' · '+SRCN[q.src];prSum()});
  stepTo(QM=='s'?QN:0);sav()}
+function hl(i){const v=$('qv'),q=QL[QI];if(!q)return;const figs=[...v.querySelectorAll('.qd figure.ph')];
+ figs.forEach(f=>{f.classList.remove('fdim');const st=f.querySelector('.fst');if(st)st.hidden=true;const sv=f.querySelector('svg.dg');if(sv){sv.classList.remove('hl');sv.querySelectorAll('[data-s]').forEach(g=>g.classList.remove('nw','dm'))}});
+ const sp=q.fs&&i>0?q.fs[i-1]:null;if(sp==null)return;let fi=0,ids=sp;const m=/^(\d+):(.*)$/.exec(sp);if(m){fi=+m[1];ids=m[2]}
+ ids=ids.trim().split(/\s+/).filter(Boolean);if(!ids.length||!figs[fi])return;
+ if(figs.length>1)figs.forEach((f,j)=>{if(j!=fi)f.classList.add('fdim')});
+ const f=figs[fi],sv=f.querySelector('svg.dg');if(!sv)return;sv.classList.add('hl');const st=f.querySelector('.fst');if(st){st.textContent='Step '+i;st.hidden=false}
+ ids.forEach(id=>sv.querySelectorAll(`[data-s="${CSS.escape(id)}"]`).forEach(g=>g.classList.add('nw')));
+ sv.querySelectorAll('[data-s]').forEach(g=>{if(!g.classList.contains('nw')&&!g.querySelector('.nw')&&!g.closest('.nw'))g.classList.add('dm')});
+ if(figs.length>1&&matchMedia('(min-width:900px)').matches){const qd=v.querySelector('.qd');if(qd){const r=f.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight)f.scrollIntoView({block:'nearest',behavior:'smooth'})}}}
+let PIN=0;
 function stepTo(s){const v=$('qv'),q=QL[QI];if(!q)return;SS=Math.max(0,Math.min(QN,s));const p=QM=='p',done=SS>=QN;
  v.querySelectorAll('.qol li').forEach((li,j)=>{li.hidden=p&&j>=SS;li.classList.toggle('cur',p&&j==SS-1);li.classList.toggle('past',p&&j<SS-1)});
  v.querySelectorAll('.ans,.mst').forEach(x=>x.hidden=p&&!done);$('qpn').hidden=!p||SS>0;$('qrev').hidden=!p||done;v.querySelector('.qst').hidden=p&&SS==0;
  v.querySelector('.qsn').hidden=!p;$('scnt').textContent=SS==0?'Start · '+QN+' steps':'Step '+SS+' of '+QN;$('sprev').disabled=SS==0;$('snext').disabled=done;
- const c=v.querySelector('.qol li.cur');if(c&&SS>0)c.scrollIntoView({block:'nearest',behavior:'smooth'})}
+ hl(p?SS:PIN);const c=v.querySelector('.qol li.cur');if(c&&SS>0)c.scrollIntoView({block:'nearest',behavior:'smooth'})}
 $('qsel').onchange=e=>{QI=+e.target.value;show()};
 $('qprev').onclick=()=>go2(-1);$('qnext').onclick=()=>go2(1);
 $('qshuf').onclick=e=>{SH=!SH;e.currentTarget.classList.toggle('on',SH);e.currentTarget.setAttribute('aria-pressed',SH);mkord();if(SH&&QL.length){QI=ORD[0]}show()};

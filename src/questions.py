@@ -295,10 +295,10 @@ q(k='i1', t='Inverter regions and Vit (VDD = 5 V)', part='c', src='class', ref='
   q=r'''CMOS inverter, $V_{DD}=5$ V, $V_{tn}=1$ V, $V_{tp}=-1$ V, matched ($k_n'(W/L)_n=k_p'(W/L)_p$). Describe each region of the VTC, find $V_{it}$, the edges of the vertical segment, $V_{IL}$, $V_{IH}$ and the noise margins.''',
   steps=[r'''① $v_I=0$: NMOS off, PMOS on (triode) → $v_O=V_{DD}=5$ V, $i=0$''',
          r'''② $v_I=V_{DD}$: NMOS on (triode), PMOS off → $v_O=0$, $i=0$''',
-         r'''③ $V_{tn}<v_I<V_{it}$: NMOS saturation, PMOS triode. $\tfrac12k_n(v_I-V_{tn})^2=k_p[(V_{DD}-v_I-|V_{tp}|)(V_{DD}-v_O)-\tfrac12(V_{DD}-v_O)^2]$, solve for $v_O$''',
+         r'''③ $V_{tn}\lt v_I\lt V_{it}$: NMOS saturation, PMOS triode. $\tfrac12k_n(v_I-V_{tn})^2=k_p[(V_{DD}-v_I-|V_{tp}|)(V_{DD}-v_O)-\tfrac12(V_{DD}-v_O)^2]$, solve for $v_O$''',
          r'''④ $v_I=V_{it}$: both saturated. Matched: $V_{it}=\dfrac{5-1+1\cdot1}{1+1}=2.5$ V''',
          r'''Vertical segment: NMOS leaves saturation at $v_O=V_{it}-V_{tn}=1.5$ V, PMOS at $v_O=V_{it}+|V_{tp}|=3.5$ V''',
-         r'''⑤ $V_{it}<v_I<V_{DD}$: NMOS triode, PMOS saturation; solve the mirror equation for $v_O$''',
+         r'''⑤ $V_{it}\lt v_I\lt V_{DD}$: NMOS triode, PMOS saturation; solve the mirror equation for $v_O$''',
          r'''$V_{IL}=\tfrac18(3\times5+2\times1)=2.125$ V, $V_{IH}=\tfrac18(5\times5-2)=2.875$ V''',
          r'''$NM_L=V_{IL}-V_{OL}=2.125$ V, $NM_H=V_{OH}-V_{IH}=2.125$ V'''],
   a=r'''$V_{it}=2.5$ V, segment 1.5 V to 3.5 V, $V_{IL}=2.125$ V, $V_{IH}=2.875$ V, $NM_L=NM_H=2.125$ V''')
@@ -317,7 +317,7 @@ q(k='p5', t='Exam Q5 · CMOS inverter (VDD = 3.3 V)', part='c', src='prev', ref=
   q=r'''$V_{tn}=1$ V, $V_{tp}=-1$ V, $V_{DD}=3.3$ V, $k_n'=k_p'=40$ µA/V², $(W/L)_n=(W/L)_p=2$. (A) $Y$ when $X=0$; (B) $Y$ when $X=1.2$ V; (C) $Y$ when $X=V_{DD}$; (D) derive $X_t$; (E) calculate $X_t$; (F) noise margins; (G) sketch the VTC; (H) what happens to $X_t$ if $(W/L)_n>(W/L)_p$?''',
   steps=[r'''(A) NMOS off, PMOS on: $Y=V_{DD}=3.3$ V''',
          r'''(B) $X=1.2>V_{tn}$: NMOS saturation, PMOS triode. $k_n=k_p=80$ µA/V². $\tfrac12(0.2)^2=1.1\,u-\tfrac12u^2$ with $u=V_{SD}=3.3-Y$''',
-         r'''$u^2-2.2u+0.04=0\Rightarrow u=0.0184$ V (the other root, 2.18 V, is not triode since $u<V_{SG}-|V_{tp}|=1.1$ V)''',
+         r'''$u^2-2.2u+0.04=0\Rightarrow u=0.0184$ V (the other root, 2.18 V, is not triode since $u\lt V_{SG}-|V_{tp}|=1.1$ V)''',
          r'''$Y=3.3-0.018=3.28$ V''',
          r'''(C) NMOS on, PMOS off: $Y=0$''',
          r'''(D) Both saturated: $X_t=\dfrac{V_{DD}-|V_{tp}|+rV_{tn}}{1+r}$, $r=\sqrt{k_n/k_p}$''',
@@ -339,3 +339,42 @@ q(k='i3', t='Power: CMOS vs NMOS-resistor inverter', part='c', src='hw', ref='AD
          r'''Simulation: 1.25 mW average for NMOS vs 0.31 mW for CMOS, about 4× less.'''],
   a=r'''$P_{dyn}=0.25$ mW · CMOS has no static current; the resistor inverter wastes 2.26 mW whenever its output is low''',
   watch=[r'''$C_L=C_{GD1}+C_{GD2}+C_{DB1}+C_{DB2}+C_{G3}+C_{G4}+C_W$: the next gate's inputs and the wire add to the load.'''])
+
+# Figure highlights per solution step: 'ids' (space separated, figure 0) or 'n:ids' for figure n; '' = nothing highlighted.
+FS = {
+ 'b1': ['tie q', 'q', 'rs tie', 'q rs', 'q', 'rs'],
+ 'b2': ['isrc', 'rd vd', 'q', 'gate vs', 'vd vs q'],
+ 'b3': ['0:q1 r', '0:q1 q2', '0:q1 q2', '0:q2 i2', '1:qr outs'],
+ 'a1': ['0:bat sig q', '0:rd out', '0:q', '1:sat q', '1:vin vout'],
+ 'a2': ['pa', 'pa', 'pa', 'pa dep', 'pb dep'],
+ 'a3': ['rg', 'rs', 'rd', 'cc1', 'cc2 rl', 'cs'],
+ 'a4': ['1:sig rin gs dep ro rd rl out', '1:rin', '1:dep ro rd rl out', '1:sig rin', '1:sig dep out', '1:ro rd rol', '1:out rl'],
+ 'a5': ['cs rs', 'rg rd rl', 'rs'],
+ 'a6': ['rg', 'q rs', 'q rs', 'q', 'rg', 'q rd rl', 'rd', 'rl rg'],
+ 'a7': ['q rd', 'rd q rs', 'rd', 'rd', 'rs', 'q rg', 'rg'],
+ 'p4': ['1:sig rin gs dep ro rd rl out', '1:rin dep rol out', '0:rd q rs', '0:rd q', '0:rs', '0:q rg', '0:rg', '1:rin rol', '1:out rl sig'],
+ 'h27': ['rg q', 'rs rd', 'q', 'rg sig', 'rd rl q', 'sig out'],
+ 's1': ['q', 'q rs sig', 'rd out', 'rd rs', 'rd out'],
+ 'h25': ['q rs', 'rs', 'rd', 'rd'],
+ 's2': ['0:sig q', '0:sig', '0:rd out', '0:sig rd out', '0:rd out'],
+ 'h82': ['sig q', 'sig rd out', 'sig', 'q'],
+ 's3': ['0:q', '0:q rl out', '2:ro rs', '2:sig rin dep rs out', '2:ro rs dep'],
+ 'c1': ['i0 i1 i2', 'i0', 'i1', 'i2'],
+ 'c2': ['pdn', 'pun', 'uA uB y'],
+ 'c3': ['pdn', 'pun', 'dA dB y'],
+ 'p2': ['pdn', 'pdn', 'pun pdn', 'pun'],
+ 'c4': ['i0', '', 'i1', 'i0 i1'],
+ 'c5': ['i0', 'i1', 'i0 i1'],
+ 'c6': ['pun', 'pun', ''],
+ 'c7': ['pun', '', 'pdn', 'pun pdn'],
+ 'c8': ['pun', 'pdn', 'dA̅ dB̅ uA̅ uB̅'],
+ 'p3': ['pdn', '', 'pun', 'pun pdn'],
+ 'i1': ['1:c1', '1:c2', '1:c3', '1:c4', '1:seg', '1:c5', '1:c3 c5', '1:c1 c2'],
+ 'i2': ['qp qn', 'qp qn in', 'qn', 'qp', ''],
+ 'p5': ['0:qp out', '0:qn qp', '0:qp', '1:c3', '0:qn out', '1:c4', '1:seg c4', '1:c1 c2', '1:seg c1 c3 c4 c5 c2', '1:c4'],
+ 'i3': ['cl', 'qp qn', '', ''],
+}
+for _q in Q:
+    if _q['k'] in FS:
+        assert len(FS[_q['k']]) == len(_q['steps']), (_q['k'], len(FS[_q['k']]), len(_q['steps']))
+        _q['fs'] = FS[_q['k']]
