@@ -127,7 +127,9 @@ q(k='a7', t='Design a CS amplifier for Av = −10', part='a', src='class', ref='
          r'''$V_{GS}=\sqrt{2I_D/k_n}+V_t=\sqrt{1}+1=2$ V, so $V_G=V_{GS}+V_S=7$ V''',
          r'''$7=15\dfrac{R_{G2}}{R_{G1}+R_{G2}}$. Pick $R_{G1}+R_{G2}=15$ MΩ (large, so $R_{in}\gg R_{sig}$): $R_{G2}=7$ MΩ, $R_{G1}=8$ MΩ'''],
   a=r'''$R_D=R_S=10$ kΩ, $R_{G1}=8$ MΩ, $R_{G2}=7$ MΩ ($I_D=0.5$ mA, $V_{GS}=2$ V)''',
-  watch=[r'''This design gives exactly the circuit of the numeric example: check it by analysing it.'''])
+  watch=[r'''This design gives exactly the circuit of the numeric example: check it by analysing it.''',
+         r'''From Rec 22: the 5/5/5 split is only a starting point. Any $V_{DS}$ that keeps the transistor in saturation is fine; check the gain afterwards. $R_{G1}+R_{G2}$ can be any MΩ value (it sets $R_{in}\gg R_{sig}$); GΩ resistors are hard to buy.''',
+         r'''If $\lambda$ is not given, take $\lambda=0$ (Rec 22).'''])
 
 q(k='p4', t='Exam Q4 · CS analysis and design', part='a', src='prev', ref='Previous final · Q4 (40%)', tags=['CS amplifier','Design'], img=['cs','csac'],
   q=r'''For the common-source amplifier: (A) draw the ac equivalent circuit; (B) derive $R_{in}$, $A_v$, $R_o$, $A_i$; (C) design it for $V_{DD}=20$ V, $A_v=-15$, $R_L=2$ MΩ, $R_{sig}=0.1$ kΩ, $V_{DSQ}=10$ V, $V_{tn}=0.8$ V, $k_n'(W/L)=1$ mA/V², $\lambda=0$; (D) calculate $R_{in}$, $R_o$, $A_i$.''',
@@ -216,6 +218,32 @@ q(k='s3', t='Common-drain (source follower): Rin, Av, Ro, Ai', part='a', src='cl
   a=r'''$R_{in}=R_{G1}\|R_{G2}$ · $A_v=\frac{R_{in}}{R_{in}+R_{sig}}\frac{R_S\|R_L}{(R_S\|R_L)+1/g_m}\lesssim1$ · $R_o=R_S\|\frac1{g_m}$ · $A_i=A_v\frac{R_{sig}+R_{in}}{R_L}$''',
   watch=[r'''The final's long amplifier problem can be CS, CG or CD (Rec 21). Practise all three derivations.''',
          r'''Slide 30 version (no bias, load $R_L$ only): $R_{in}=\infty$, $A_v=\frac{R_L}{R_L+1/g_m}$, $R_o=1/g_m$.'''])
+q(k='x1', t='Design a common-gate amplifier for Av = +10', part='a', src='extra', ref='Extra · same method as the Rec 22 CS design', tags=['Design','CG / CD'], img=['a_cgb'],
+  q=r'''Design the class common-gate circuit for $A_v=+10$ with $V_{DD}=15$ V, $V_{tn}=1$ V, $k_n'(W/L)=1$ mA/V², $\lambda=0$, $R_L\gg R_D$ and an ideal signal source ($R_{sig}\approx0$). Find $R_D$, $R_S$, $R_{G1}$, $R_{G2}$, then check $R_{in}$.''',
+  steps=[r'''With $R_L\gg R_D$, $\lambda=0$ and $R_{sig}\approx0$: $A_v\approx+g_mR_D$, so $g_m=\dfrac{10}{R_D}$ … (1)''',
+         r'''Same Q-point choice as class: $V_{RD}=V_{DS}=V_{RS}=5$ V, so $I_D=5/R_D$''',
+         r'''$g_m=\sqrt{2k_nI_D}=\sqrt{2(1\text{m})\frac{5}{R_D}}$ … (2). Equate (1) and (2): $\frac{100}{R_D^2}=\frac{0.01}{R_D}\Rightarrow R_D=10$ kΩ, $I_D=0.5$ mA''',
+         r'''$R_S=5\text{ V}/0.5\text{ mA}=10$ kΩ''',
+         r'''$V_{GS}=\sqrt{2I_D/k_n}+V_t=1+1=2$ V, so $V_G=V_{GS}+V_S=7$ V''',
+         r'''Pick $R_{G1}+R_{G2}=15$ MΩ: $R_{G2}=7$ MΩ, $R_{G1}=8$ MΩ. $C_G$ then holds the gate at ac ground.''',
+         r'''Check: $g_m=1$ mA/V, $R_{in}=R_S\parallel\frac1{g_m}=10\text{k}\parallel1\text{k}=0.91$ kΩ. A CG stage only reaches $A_v\approx10$ if $R_{sig}\ll1$ kΩ.'''],
+  a=r'''$R_D=R_S=10$ kΩ, $R_{G1}=8$ MΩ, $R_{G2}=7$ MΩ (+ $C_G$); $R_{in}\approx0.91$ kΩ, $A_v=+10$''',
+  watch=[r'''Not worked in class. Added because the professor said you may be asked to design CS, CG or CD (Rec 22); it follows the same steps as the class CS design.''',
+         r'''Unlike CS, here $R_{G1},R_{G2}$ do not set $R_{in}$ (the gate is grounded by $C_G$); $R_{in}$ is small.'''])
+
+q(k='x2', t='Design a source follower (common drain)', part='a', src='extra', ref='Extra · same method as the Rec 22 CS design', tags=['Design','CG / CD'], img=['a_cdb'],
+  q=r'''Design the class common-drain circuit with $V_{DD}=15$ V, $V_{tn}=1$ V, $k_n'(W/L)=1$ mA/V², $\lambda=0$, $I_D=1$ mA and the source biased at half the supply ($V_S=7.5$ V); choose $R_{G1}+R_{G2}=15$ MΩ. Then find $R_{in}$, $A_v$ and $R_o$ for $R_L=10$ kΩ (take $R_{sig}\ll R_{in}$).''',
+  steps=[r'''$R_S=V_S/I_D=7.5/1\text{m}=7.5$ kΩ''',
+         r'''$V_{GS}=\sqrt{2I_D/k_n}+V_t=\sqrt2+1=2.41$ V, so $V_G=7.5+2.41=9.91$ V''',
+         r'''$9.91=15\frac{R_{G2}}{15\text{M}}\Rightarrow R_{G2}=9.91$ MΩ, $R_{G1}=5.09$ MΩ''',
+         r'''Saturation check: $V_{DS}=15-7.5=7.5$ V $>V_{OV}=1.41$ V ✓''',
+         r'''$g_m=\sqrt{2(1\text{m})(1\text{m})}=1.41$ mA/V, so $1/g_m=0.707$ kΩ''',
+         r'''$R_{in}=9.91\text{M}\parallel5.09\text{M}=3.36$ MΩ; $R_S\parallel R_L=4.29$ kΩ, $A_v\approx\frac{4.29}{4.29+0.707}=0.86$''',
+         r'''$R_o=R_S\parallel\frac1{g_m}=7.5\text{k}\parallel0.707\text{k}=0.65$ kΩ'''],
+  a=r'''$R_S=7.5$ kΩ, $R_{G1}=5.09$ MΩ, $R_{G2}=9.91$ MΩ · $R_{in}=3.36$ MΩ, $A_v\approx0.86$, $R_o\approx0.65$ kΩ''',
+  watch=[r'''Not worked in class. Added because design questions can cover CD too (Rec 22).''',
+         r'''A source follower has no $R_D$: the design is just the Q-point ($R_S$) and the gate divider. Its job is a high $R_{in}$ and a low $R_o$, not gain.'''])
+
 # ---------------- PART C · CMOS LOGIC ----------------
 q(k='c1', t='NMOS gates with a resistor load', part='c', src='class', ref='Rec 22 · 48:00', tags=['Logic gates'], img=['c_res'],
   q=r'''$V_{DD}=5$ V with a resistor pull-up. Find the truth table and function for (a) $Q_A\parallel Q_B$, (b) $Q_A$ in series with $Q_B$, (c) $Q_A$ in parallel with ($Q_B$ series $Q_C$).''',
@@ -378,6 +406,8 @@ FS = {
  'i2': ['qp qn', 'qp qn in', 'qn', 'qp', ''],
  'p5': ['0:qp out', '0:qn qp', '0:qp', '1:c3', '0:qn out', '1:c4', '1:seg c4', '1:c1 c2', '1:seg c1 c3 c4 c5 c2', '1:c4'],
  'i3': ['cl', 'qp qn', '', ''],
+ 'x1': ['rd q', 'rd rs q', 'rd', 'rs', 'q gate', 'gate', 'rs sig'],
+ 'x2': ['rs', 'q', 'rg', 'q rs', 'q', 'rg rs rl out', 'rs q'],
 }
 for _q in Q:
     if _q['k'] in FS:

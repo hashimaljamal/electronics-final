@@ -3,7 +3,7 @@ LESSONS = r'''
 <div class="tx map"><h3>Lesson map</h3><p class="mut">Built from lectures 18–24 (boards and transcripts), the slides (Lectures 8 and 9), HW5, ADS Assignment 4 and the previous final. Each lesson ends with links to the matching practice questions.</p>
 <div class="tip"><b>The final, in the professor's words (end of Lecture 24):</b> six questions in the full two hours, on everything after Midterm 2, but you need to know the MOSFET well.
 <ul><li><b>Two short CMOS questions, 10 marks each:</b> one <i>analysis</i> (given a circuit, find $Y$ from the PUN or PDN) and one <i>synthesis</i> (given an expression, design the circuit).</li>
-<li><b>Two short amplifier questions.</b></li>
+<li><b>Two short amplifier questions.</b> In Lecture 22 he said "one or two questions, 50 marks" will come from the amplifier chapter: analysis of CS, CG and CD (all four parameters) <b>and design</b> of CS, CG or CD.</li>
 <li><b>One long amplifier problem</b> (about 30 minutes): derive $R_{in}$, $A_v$, $R_o$, $A_i$, then calculate them. It can be <b>common source, common gate or common drain</b>.</li>
 <li><b>One long digital question</b> on the CMOS inverter: "I will give you different inputs and I'll ask you to produce the outputs".</li></ul></div>
 <div class="toc"><div><b>Part A · Biasing</b><a href="#L1">1 DC analysis recap</a><a href="#L2">2 Gate tied to drain, current sources</a><a href="#L3">3 Current mirror</a></div>
@@ -86,19 +86,22 @@ LESSONS = r'''
 <li>$I_D=V_{RD}/R_D$ and $g_m=\sqrt{2k_nI_D}$; put both into $|A_v|=g_mR_D$ and solve for $R_D$.</li>
 <li>$R_S=V_{RS}/I_D$; $V_{GS}=\sqrt{2I_D/k_n}+V_t$; $V_G=V_{GS}+V_S$.</li>
 <li>Choose $R_{G1}+R_{G2}$ in the MΩ range (keeps $R_{in}\gg R_{sig}$) and split it to get $V_G$.</li></ol>
+<p class="tip"><b>From Lecture 22:</b> the 5/5/5 split is only a starting point. Any $V_{DS}$ that keeps the transistor in saturation is fine (6 V or 7 V: "be my guest"); then check the gain. $R_{G1}+R_{G2}$ can be any MΩ value: they set $R_{in}$, which must be $\gg R_{sig}$, and GΩ resistors are hard to buy. If $\lambda$ is not given, take $\lambda=0$. You may be asked to design CS, CG or CD.</p>
 <p class="tip">Why $R_S$? $V_t$, $C_{ox}$ and $W/L$ vary between devices and with temperature (slide 35). A fixed $V_{GS}$ gives a different $I_D$ for each device; $R_S$ adds negative feedback that holds $I_D$ steady.</p>
-<p class="pq">Practice: [[a7|Design for −10]] [[p4|Exam Q4 design]] [[h91|HW 6.91]]</p></div></section>
+<p class="pq">Practice: [[a7|Design for −10]] [[p4|Exam Q4 design]] [[h91|HW 6.91]] [[x1|Extra: CG design]] [[x2|Extra: CD design]]</p></div></section>
 
 <h2 class="part">Part C · CMOS logic circuits</h2>
 <section class="ls" id="L11"><h2>11. The MOSFET as a switch</h2><div class="tx">
 <ul><li>NMOS: gate high ($V_{DD}$, logic 1) → closed switch ($R_{on}$); gate low → open.</li>
 <li>PMOS: gate low → closed; gate high → open. The bubble on the gate means "active low".</li>
-<li>Resistor-load NMOS gates: parallel NMOS = NOR, series NMOS = NAND. The output is low whenever a path to ground exists.</li></ul>
+<li>Resistor-load NMOS gates: parallel NMOS = NOR, series NMOS = NAND. The output is low whenever a path to ground exists.</li>
+<li><b>Why CMOS?</b> A resistor-load gate draws current (and burns power) whenever its output is low. In CMOS one network is always open, so under static conditions no current flows for either output: logic with no static power, which is why phones last a day on a charge (Lecture 22).</li></ul>
 {{fig:c_res|Resistor-load gates with truth tables (Rec 22)}}
 <p class="pq">Practice: [[c1|Resistor-load gates]]</p></div></section>
 
 <section class="ls" id="L12"><h2>12. Pull-up and pull-down networks</h2><div class="tx">
-<ul><li><b>PDN</b> (NMOS, to ground) realises $\overline Y$ in the true inputs: series = AND, parallel = OR.</li>
+<ul><li>"Pull down" means the network pulls the output down to ground; "pull up" pulls it up to the supply. It is not about where they are drawn.</li>
+<li><b>PDN</b> (NMOS, to ground) realises $\overline Y$ in the true inputs: series = AND, parallel = OR.</li>
 <li><b>PUN</b> (PMOS, to $V_{DD}$) realises $Y$ in the complemented inputs: series = AND, parallel = OR of $\bar A,\bar B,\dots$</li>
 <li>PUN and PDN are duals: swap series ↔ parallel. Exactly one of them conducts for every input, so there is no static current.</li>
 <li>An $n$-input gate needs $2n$ transistors.</li></ul>
@@ -154,7 +157,7 @@ LESSONS = r'''
 <section class="ls" id="L18"><h2>18. Exam checklist</h2><div class="tx">
 <p><b>Format the professor announced:</b> six questions, two hours: two short CMOS (analysis 10 marks, synthesis 10 marks), two short amplifier, one long amplifier (CS, CG or CD), one long CMOS inverter.</p>
 <p><b>The previous final</b> had five: Q1 $g_m$/$r_o$ table (10%), Q2 read a CMOS circuit (10%), Q3 design a CMOS gate (10%), Q4 CS amplifier ac + derive + design (40%), Q5 CMOS inverter (30%).</p>
-<ul class="chk"><li>Q-point first, then $g_m$, $r_o$. Check saturation.</li><li>Draw the ac circuit: ground $V_{DD}$, short capacitors, π- or T-model.</li><li>Derive $R_{in}$, $A_v$, $R_o$, $A_i$ for <b>CS, CG and CD</b> with every step shown; $R_o$ without $R_L$.</li><li>State design assumptions (voltage split, $R_{G1}+R_{G2}$) and give <b>every</b> resistor, including $R_S$.</li><li>CMOS analysis: read the PDN or PUN and write $Y$. No truth table needed.</li><li>CMOS synthesis: PDN from $\overline Y$, PUN as its dual, label every gate.</li><li>Inverter: for each input, say which region each transistor is in, write $i_{DN}=i_{DP}$, reject the root that breaks the assumption, and be ready to sketch the VTC with $V_{it}$ and the segment edges.</li><li>Finish noise-margin questions with $NM_L$ and $NM_H$, not just $V_{IL}$, $V_{IH}$.</li><li>Units: mA, kΩ, V together; mA/V for $g_m$.</li></ul></div></section>
+<ul class="chk"><li>Q-point first, then $g_m$, $r_o$. Check saturation.</li><li>Draw the ac circuit: ground $V_{DD}$, short capacitors, π- or T-model.</li><li>Derive $R_{in}$, $A_v$, $R_o$, $A_i$ for <b>CS, CG and CD</b> with every step shown; $R_o$ without $R_L$.</li><li>State design assumptions (voltage split, $R_{G1}+R_{G2}$, $\lambda=0$ if not given) and give <b>every</b> resistor, including $R_S$. Design can be asked for CS, CG or CD.</li><li>CMOS analysis: read the PDN or PUN and write $Y$. No truth table needed.</li><li>CMOS synthesis: PDN from $\overline Y$, PUN as its dual, label every gate.</li><li>Inverter: for each input, say which region each transistor is in, write $i_{DN}=i_{DP}$, reject the root that breaks the assumption, and be ready to sketch the VTC with $V_{it}$ and the segment edges.</li><li>Finish noise-margin questions with $NM_L$ and $NM_H$, not just $V_{IL}$, $V_{IH}$.</li><li>Units: mA, kΩ, V together; mA/V for $g_m$.</li></ul></div></section>
 '''
 
 SUMMARY = r'''

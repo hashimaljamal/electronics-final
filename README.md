@@ -3,7 +3,7 @@
 Study site for the ELE 241 final (MOSFET amplifiers, CMOS logic, CMOS inverter), by Hashim AlJamal.
 
 - **Lessons**: 18 short lessons with slide and whiteboard figures
-- **Practice**: 34 questions with step-by-step solutions; the figure highlights the parts used in each step (class examples, slides, HW5, ADS Assignment 4, previous final)
+- **Practice**: 36 questions with step-by-step solutions; the figure highlights the parts used in each step (class examples, slides, HW5, ADS Assignment 4, previous final, plus two marked extras)
 - **Summary** and **Cheat sheet** (with what is *not* on the equation sheet)
 - Equation sheet drawer (press **E**), progress tracking, dark mode, works offline (installable)
 
