@@ -6,34 +6,22 @@ LESSONS = r'''
 <li><b>Two short amplifier questions.</b> In Lecture 22 he said "one or two questions, 50 marks" will come from the amplifier chapter: analysis of CS, CG and CD (all four parameters) <b>and design</b> of CS, CG or CD.</li>
 <li><b>One long amplifier problem</b> (about 30 minutes; a classmate's notes from class say "big 30% questions are from this chapter"): derive $R_{in}$, $A_v$, $R_o$, $A_i$, then calculate them. It can be <b>common source, common gate or common drain</b>.</li>
 <li><b>One long digital question</b> on the CMOS inverter: "I will give you different inputs and I'll ask you to produce the outputs".</li></ul></div>
-<div class="toc"><div><b>Part A · Biasing</b><a href="#L1">1 DC analysis recap</a><a href="#L2">2 Gate tied to drain, current sources</a><a href="#L3">3 Current mirror</a></div>
-<div><b>Part B · Amplifiers</b><a href="#L4">4 VTC and the Q-point</a><a href="#L5">5 Small-signal: gm and ro</a><a href="#L6">6 π and T models</a><a href="#L7">7 Amplifier parameters</a><a href="#L8">8 Common-source amplifier</a><a href="#L9">9 RS, CG and CD</a><a href="#L10">10 Amplifier design</a></div>
-<div><b>Part C · CMOS logic</b><a href="#L11">11 MOSFET as a switch</a><a href="#L12">12 PUN and PDN</a><a href="#L13">13 Synthesis and analysis</a></div>
-<div><b>Part D · CMOS inverter</b><a href="#L14">14 Operation and VTC regions</a><a href="#L15">15 Transition voltage Vit</a><a href="#L16">16 Noise margins</a><a href="#L17">17 Power dissipation</a><a href="#L18">18 Exam checklist</a></div></div></div>
+<div class="toc"><div><b>Part A · Q-point</b><a href="#L1">1 Q-point recap</a></div>
+<div><b>Part B · Amplifiers</b><a href="#L4">2 VTC and the Q-point</a><a href="#L5">3 Small-signal: gm and ro</a><a href="#L6">4 π and T models</a><a href="#L7">5 Amplifier parameters</a><a href="#L8">6 Common-source amplifier</a><a href="#L9">7 RS, CG and CD</a><a href="#L10">8 Amplifier design</a></div>
+<div><b>Part C · CMOS logic</b><a href="#L11">9 MOSFET as a switch</a><a href="#L12">10 PUN and PDN</a><a href="#L13">11 Synthesis and analysis</a></div>
+<div><b>Part D · CMOS inverter</b><a href="#L14">12 Operation and VTC regions</a><a href="#L15">13 Transition voltage Vit</a><a href="#L16">14 Noise margins</a><a href="#L17">15 Power dissipation</a><a href="#L18">16 Exam checklist</a></div></div></div>
 
-<h2 class="part">Part A · MOSFET biasing</h2>
-<section class="ls" id="L1"><h2>1. DC analysis recap</h2><div class="tx">
+<h2 class="part">Part A · Q-point recap</h2>
+<section class="ls" id="L1"><h2>1. Q-point recap</h2><div class="tx">
+<p class="tip">Biasing circuits on their own (gate tied to drain, current-source bias, the current mirror) were Midterm 2 material, and your midterm site covers them. The professor said the final covers the material after Midterm 2. What you still need is this: finding the Q-point is step 1 of every amplifier problem, because $g_m$ and $r_o$ depend on it.</p>
 <ul><li>Saturation ($v_{DS}\ge V_{OV}$): $i_D=\tfrac12k_n'\tfrac WL V_{OV}^2$, with $V_{OV}=V_{GS}-V_t$.</li>
 <li>Triode ($v_{DS}\lt V_{OV}$): $i_D=k_n'\tfrac WL\left[V_{OV}v_{DS}-\tfrac12v_{DS}^2\right]$.</li>
-<li>Method: assume saturation, write the device equation and the KVL loop, solve the quadratic, keep the root with $V_{GS}>V_t$, then check $V_{DS}\ge V_{OV}$.</li>
-<li>The gate draws no current, so a divider sets $V_G=V_{DD}\frac{R_{G2}}{R_{G1}+R_{G2}}$ exactly.</li></ul>
-<p class="tip">The professor said the final covers the material after Midterm 2, and these biasing circuits were Midterm 2 material (the midterm site covers them in depth). Here they matter as step 1 of every amplifier question: you need $I_D$ and $V_{OV}$ to get $g_m$.</p></div></section>
-
-<section class="ls" id="L2"><h2>2. Gate tied to drain, and current-source bias</h2><div class="tx">
-<ul><li><b>G tied to D</b>: $V_{DS}=V_{GS}>V_{OV}$, so the transistor is always in saturation when it conducts. Solve one quadratic.</li>
-<li><b>Current-source bias</b>: the source fixes $I_D$, so $V_{GS}=\sqrt{2I_D/k_n}+V_t$ directly, no quadratic.</li></ul>
-{{fig:b_diode|Class example: G tied to D (Rec 18)}}{{fig:b_cs|Class example: 2 mA current source (Rec 18)}}
-<p class="pq">Practice: [[b1|Gate tied to drain]] [[b2|Current-source bias]]</p></div></section>
-
-<section class="ls" id="L3"><h2>3. Current mirror</h2><div class="tx">
-<ul><li>$Q_1$ is diode-connected and carries $I_{ref}$; $Q_2$ shares its $V_{GS}$.</li>
-<li>Same $V_{GS}$ means the currents scale with $W/L$: $I_2=I_1\frac{(W/L)_2}{(W/L)_1}$.</li>
-<li>One reference can feed many outputs: $I_n=I_r\frac{(W/L)_n}{(W/L)_r}$. Each output must stay in saturation.</li></ul>
-{{fig:b_mir|Current mirror (Rec 18)}}{{fig:b_multi|Multiple current-source circuit (Rec 18)}}
-<p class="pq">Practice: [[b3|Current mirror]]</p></div></section>
+<li>Divider bias: $V_G=V_{DD}\frac{R_{G2}}{R_{G1}+R_{G2}}$ exactly (no gate current), then $V_{GS}=V_G-I_DR_S$.</li>
+<li>Method: assume saturation, write the device equation and the KVL loop, solve the quadratic, keep the root with $V_{GS}>V_t$, then check $V_{DS}\ge V_{OV}$.</li></ul>
+<p class="pq">Q-point practice inside amplifier questions: [[a6|CS numeric example]] [[h27|HW 6.27]] [[e5|Exam 2 Q5]]</p></div></section>
 
 <h2 class="part">Part B · MOSFET amplifiers</h2>
-<section class="ls" id="L4"><h2>4. Voltage transfer characteristic and the Q-point</h2><div class="tx">
+<section class="ls" id="L4"><h2>2. Voltage transfer characteristic and the Q-point</h2><div class="tx">
 <ul><li>CS stage: $v_O=V_{DD}-R_D\,\tfrac12k_n(v_{GS}-V_t)^2$.</li>
 <li>Three regions: cutoff ($v_{GS}\lt V_t$, $v_O=V_{DD}$), saturation (steep segment A–B), triode (beyond B).</li>
 <li><b>Why bias?</b> A 5 mV signal on its own never reaches $V_t\approx0.8$ V, so the transistor stays off. Adding DC (biasing) lifts the gate above $V_t$ so the transistor is on for the whole cycle.</li>
@@ -43,33 +31,33 @@ LESSONS = r'''
 {{fig:vtc|NMOS amplifier and its VTC (slide 4)}}{{fig:ssq|Small signal riding on the bias point (slide 7)}}
 <p class="pq">Practice: [[a1|Why biasing? 5 mV into the gate]]</p></div></section>
 
-<section class="ls" id="L5"><h2>5. Small-signal parameters: gm and ro</h2><div class="tx">
+<section class="ls" id="L5"><h2>3. Small-signal parameters: gm and ro</h2><div class="tx">
 <ul><li>Expand $i_D$ around Q and drop $v_{gs}^2$ (valid for $v_{gs}\ll2V_{OV}$): $i_d=g_mv_{gs}$.</li>
 <li>$g_m=k_n'\frac WL V_{OV}=\sqrt{2k_n'\frac WL I_D}=\dfrac{2I_D}{V_{OV}}$. Pick the form that uses what you know.</li>
 <li>Channel-length modulation: $r_o=\dfrac1{\lambda I_D}=\dfrac{|V_A|}{I_D}$, with $V_A=1/\lambda$. $\lambda=0$ means $r_o=\infty$.</li></ul>
 {{fig:early|Early voltage and ro (slide 17)}}
 <p class="pq">Practice: [[a2|Deriving gm]] [[p1|Exam 1 Q1 table]] [[h39|HW 6.39]]</p></div></section>
 
-<section class="ls" id="L6"><h2>6. π-model and T-model</h2><div class="tx">
+<section class="ls" id="L6"><h2>4. π-model and T-model</h2><div class="tx">
 <ul><li><b>π-model</b>: open circuit at the gate, $g_mv_{gs}$ from drain to source, $r_o$ in parallel. Best when the source is grounded (CS).</li>
 <li><b>T-model</b>: $1/g_m$ between gate node and source, the same current $i$ flows out of the drain, gate current is still 0. Best when there is a resistor in the source (CS with $R_S$, CG, CD).</li>
 <li>Both are on the equation sheet.</li></ul>
 {{fig:pi|π-model without and with ro (slide 16)}}{{fig:tm|T-model with ro (slide 19)}}</div></section>
 
-<section class="ls" id="L7"><h2>7. Amplifier parameters and the ac procedure</h2><div class="tx">
+<section class="ls" id="L7"><h2>5. Amplifier parameters and the ac procedure</h2><div class="tx">
 <ol><li><b>$R_{in}$</b>: resistance seen by the source.</li><li><b>$A_v=v_o/v_{sig}$</b>: voltage gain.</li><li><b>$R_o$</b>: resistance seen by the load with $v_{sig}=0$.</li><li><b>$A_i=i_L/i_{sig}$</b>: current gain.</li></ol>
 <p><b>ac analysis, in order:</b></p>
 <ol><li>Find the Q-point (DC) and from it $g_m$ and $r_o$.</li><li>Kill all DC sources (voltage source → short to ground, current source → open). This is superposition: DC and ac are analysed separately.</li><li>Short-circuit the capacitors ($X_C=1/\omega C\approx0$).</li><li>Replace the MOSFET with its small-signal model.</li><li>Redraw the ac circuit.</li><li>Derive, then calculate, $R_{in}$, $A_v$, $R_o$, $A_i$.</li></ol>
 {{fig:cfg|The three MOSFET configurations (slide 22)}}</div></section>
 
-<section class="ls" id="L8"><h2>8. Common-source amplifier</h2><div class="tx">
+<section class="ls" id="L8"><h2>6. Common-source amplifier</h2><div class="tx">
 <table class="mini"><tr><th>Part</th><th>Role (from the board)</th></tr><tr><td>$R_{G1},R_{G2}$</td><td>Switch the MOSFET on, set the DC bias (Q-point)</td></tr><tr><td>$R_S$</td><td>Q-point stability</td></tr><tr><td>$R_D$</td><td>Converts current into voltage</td></tr><tr><td>$C_{C1}$</td><td>Stops DC at the input</td></tr><tr><td>$C_{C2}$</td><td>Stops DC reaching the load</td></tr><tr><td>$C_S$</td><td>Enables a higher voltage gain</td></tr></table>
 {{fig:cs|CS amplifier (slide 33)}}{{fig:csac|Its ac equivalent with the π-model (slide 38)}}
 <div class="res"><p>$R_{in}=R_{G1}\parallel R_{G2}$</p><p>$A_v=-g_m(r_o\parallel R_D\parallel R_L)\dfrac{R_{in}}{R_{in}+R_{sig}}$</p><p>$R_o=r_o\parallel R_D$</p><p>$A_i=A_v\dfrac{R_{sig}+R_{in}}{R_L}=-g_m(r_o\parallel R_D\parallel R_L)\dfrac{R_{in}}{R_L}$</p></div>
 <p class="tip">These are <b>not</b> on the equation sheet. Exam Q4 asks you to derive them, so practise the derivation, not just the result.</p>
 <p class="pq">Practice: [[a3|Roles]] [[a4|Derivation]] [[a5|Bypassed RS]] [[a6|Numeric example]] [[h27|HW 6.27]]</p></div></section>
 
-<section class="ls" id="L9"><h2>9. Source resistor, common gate, common drain</h2><div class="tx">
+<section class="ls" id="L9"><h2>7. Source resistor, common gate, common drain</h2><div class="tx">
 <table class="mini"><tr><th></th><th>$R_{in}$</th><th>$v_o/v_i$</th><th>$R_o$</th><th>Use</th></tr>
 <tr><td>CS</td><td>$\infty$ ($R_G$)</td><td>$-g_m(R_D\|R_L)$</td><td>$R_D$</td><td>Main gain stage</td></tr>
 <tr><td>CS + $R_s$</td><td>$\infty$ ($R_G$)</td><td>$-\dfrac{g_m(R_D\|R_L)}{1+g_mR_s}$</td><td>$R_D$</td><td>Stable but less gain</td></tr>
@@ -81,7 +69,7 @@ LESSONS = r'''
 {{fig:csrs|CS with source resistance, T-model (slide 26)}}{{fig:cg|Common gate (slide 28)}}{{fig:cd|Common drain / source follower (slide 30)}}
 <p class="pq">Practice: [[a8|What is "common"?]] [[s1|CS with RS]] [[h25|HW 6.25]] [[s2|Common gate]] [[h82|HW 6.82]] [[s3|Common drain]] [[e2|Exam 2 Q2]] [[e5|Exam 2 Q5]]</p></div></section>
 
-<section class="ls" id="L10"><h2>10. Amplifier design</h2><div class="tx">
+<section class="ls" id="L10"><h2>8. Amplifier design</h2><div class="tx">
 <ol><li>Approximate the gain: with $r_o=\infty$, $R_L\gg R_D$, $R_{in}\gg R_{sig}$: $A_v\approx-g_mR_D$. A single MOSFET stage usually gives a gain below about 15; more needs two cascaded stages.</li>
 <li>Choose the voltage split. Class: $V_{RD}=V_{DS}=V_{RS}=V_{DD}/3$. Exam: $V_{DS}$ given, split the rest equally.</li>
 <li>$I_D=V_{RD}/R_D$ and $g_m=\sqrt{2k_nI_D}$; put both into $|A_v|=g_mR_D$ and solve for $R_D$.</li>
@@ -92,7 +80,7 @@ LESSONS = r'''
 <p class="pq">Practice: [[a7|Design for −10]] [[p4|Exam 1 Q4 design]] [[h91|HW 6.91]] [[x1|Extra: CG design]] [[x2|Extra: CD design]]</p></div></section>
 
 <h2 class="part">Part C · CMOS logic circuits</h2>
-<section class="ls" id="L11"><h2>11. The MOSFET as a switch</h2><div class="tx">
+<section class="ls" id="L11"><h2>9. The MOSFET as a switch</h2><div class="tx">
 <ul><li>NMOS: gate high ($V_{DD}$, logic 1) → closed switch ($R_{on}$); gate low → open.</li>
 <li>PMOS: gate low → closed; gate high → open. The bubble on the gate means "active low".</li>
 <li>Resistor-load NMOS gates: parallel NMOS = NOR, series NMOS = NAND. The output is low whenever a path to ground exists.</li>
@@ -100,7 +88,7 @@ LESSONS = r'''
 {{fig:c_res|Resistor-load gates with truth tables (Rec 22)}}
 <p class="pq">Practice: [[c1|Resistor-load gates]]</p></div></section>
 
-<section class="ls" id="L12"><h2>12. Pull-up and pull-down networks</h2><div class="tx">
+<section class="ls" id="L12"><h2>10. Pull-up and pull-down networks</h2><div class="tx">
 <ul><li>"Pull down" means the network pulls the output down to ground; "pull up" pulls it up to the supply. It is not about where they are drawn.</li>
 <li><b>PDN</b> (NMOS, to ground) realises $\overline Y$ in the true inputs: series = AND, parallel = OR.</li>
 <li><b>PUN</b> (PMOS, to $V_{DD}$) realises $Y$ in the complemented inputs: series = AND, parallel = OR of $\bar A,\bar B,\dots$</li>
@@ -110,7 +98,7 @@ LESSONS = r'''
 {{fig:pdn|PDN examples (slide 10)}}{{fig:pun|PUN examples (slide 11)}}{{fig:nor|CMOS NOR (slide 13)}}{{fig:nand|CMOS NAND (slide 14)}}
 <p class="pq">Practice: [[c2|NOR]] [[c3|NAND]]</p></div></section>
 
-<section class="ls" id="L13"><h2>13. Synthesis and analysis recipes</h2><div class="tx">
+<section class="ls" id="L13"><h2>11. Synthesis and analysis recipes</h2><div class="tx">
 <p><b>Design (synthesis)</b>, given $Y=\overline{f}$:</p>
 <ol><li>PDN from $\overline Y=f$: AND → series NMOS, OR → parallel NMOS.</li><li>De Morgan to get $Y$ in complemented inputs.</li><li>PUN: the same expression with PMOS, or simply the dual of the PDN.</li></ol>
 <p><b>Analysis</b>, given the circuit:</p>
@@ -119,7 +107,7 @@ LESSONS = r'''
 <p class="pq">Practice: [[p2|Exam 1 Q2]] [[e3|Exam 2 Q3]] [[e4|Exam 2 Q4]] [[c4|NOT(A+B(C+D))]] [[c5|NOT(A(B+C))]] [[c6|PUN A·(B‖C‖D)]] [[c7|ĀB̄+C̄D̄Ē]] [[c8|XOR]] [[p3|Exam 1 Q3]]</p></div></section>
 
 <h2 class="part">Part D · The CMOS inverter</h2>
-<section class="ls" id="L14"><h2>14. Operation and the five regions</h2><div class="tx">
+<section class="ls" id="L14"><h2>12. Operation and the five regions</h2><div class="tx">
 <table class="mini"><tr><th>Region</th><th>$v_I$</th><th>NMOS</th><th>PMOS</th><th>$v_O$</th></tr>
 <tr><td>①</td><td>$0\le v_I\lt V_{tn}$</td><td>off</td><td>triode</td><td>$V_{DD}$</td></tr>
 <tr><td>③</td><td>$V_{tn}\lt v_I\lt V_{it}$</td><td>sat</td><td>triode</td><td>solve $i_{DN}=i_{DP}$</td></tr>
@@ -132,14 +120,14 @@ LESSONS = r'''
 <li>Output resistance: $r_{DSN}=1/[k_n(V_{DD}-V_{tn})]$ when low, $r_{DSP}=1/[k_p(V_{DD}-|V_{tp}|)]$ when high.</li></ul>
 {{fig:inv|The CMOS inverter (slide 22)}}{{fig:invvtc|VTC with the regions (slide 25)}}{{fig:invlo|vI low (slide 23)}}{{fig:invhi|vI high (slide 24)}}</div></section>
 
-<section class="ls" id="L15"><h2>15. Transition voltage Vit</h2><div class="tx">
+<section class="ls" id="L15"><h2>13. Transition voltage Vit</h2><div class="tx">
 <p>Both transistors are saturated: $\tfrac12k_n(V_{it}-V_{tn})^2=\tfrac12k_p(V_{DD}-V_{it}-|V_{tp}|)^2$. Take the square root and solve:</p>
 <div class="res"><p>$V_{it}=\dfrac{V_{DD}-|V_{tp}|+r\,V_{tn}}{1+r},\quad r=\sqrt{\dfrac{k_n}{k_p}}=\sqrt{\dfrac{k_n'(W/L)_n}{k_p'(W/L)_p}}$</p></div>
 <ul><li>Matched and symmetric: $V_{it}=V_{DD}/2$.</li><li>Stronger NMOS ($r>1$): $V_{it}$ moves down. Stronger PMOS: up.</li><li>The vertical segment runs from $v_O=V_{it}+|V_{tp}|$ down to $v_O=V_{it}-V_{tn}$.</li></ul>
 <p class="tip">$V_{it}$ is <b>not</b> on the equation sheet; exam Q5(D) asks you to derive it.</p>
 <p class="pq">Practice: [[i2|Derive Vit]] [[i1|Class example, 5 V]]</p></div></section>
 
-<section class="ls" id="L16"><h2>16. Noise margins</h2><div class="tx">
+<section class="ls" id="L16"><h2>14. Noise margins</h2><div class="tx">
 <ul><li>$V_{IL}$ and $V_{IH}$ are the inputs where the VTC slope is $-1$.</li>
 <li>Matched devices: $V_{IL}=\tfrac18(3V_{DD}+2V_t)$, $V_{IH}=\tfrac18(5V_{DD}-2V_t)$ (on the equation sheet).</li>
 <li>$NM_L=V_{IL}-V_{OL}=V_{IL}$, $NM_H=V_{OH}-V_{IH}=V_{DD}-V_{IH}$, equal for matched devices: $\tfrac18(3V_{DD}+2V_t)$.</li>
@@ -147,7 +135,7 @@ LESSONS = r'''
 {{fig:nm|VTC and noise margins (slide 27)}}
 <p class="pq">Practice: [[i1|5 V example]] [[p5|Exam 1 Q5]] [[e6|Exam 2 Q6]]</p></div></section>
 
-<section class="ls" id="L17"><h2>17. Power dissipation</h2><div class="tx">
+<section class="ls" id="L17"><h2>15. Power dissipation</h2><div class="tx">
 <ul><li>Static power ≈ 0: at steady state one transistor is always off.</li>
 <li>Dynamic power: each cycle $C_L$ charges to $V_{DD}$ and discharges. $P=C_LfV_{DD}^2$ (on the equation sheet).</li>
 <li>$C_L=C_{GD1}+C_{GD2}+C_{DB1}+C_{DB2}+C_{G3}+C_{G4}+C_W$: the inverter's own drains, the next gate's inputs and the wire.</li>
@@ -157,7 +145,7 @@ LESSONS = r'''
 {{fig:pwr|Power dissipation (slide 28)}}
 <p class="pq">Practice: [[i3|CMOS vs NMOS power]]</p></div></section>
 
-<section class="ls" id="L18"><h2>18. Exam checklist</h2><div class="tx">
+<section class="ls" id="L18"><h2>16. Exam checklist</h2><div class="tx">
 <p><b>Format the professor announced:</b> six questions, two hours: two short CMOS (analysis 10 marks, synthesis 10 marks), two short amplifier, one long amplifier (CS, CG or CD), one long CMOS inverter.</p>
 <p><b>Previous final 1</b> had five: Q1 $g_m$/$r_o$ table (10%), Q2 read a CMOS circuit (10%), Q3 design a CMOS gate (10%), Q4 CS amplifier ac + derive + design (40%), Q5 CMOS inverter (30%).</p>
 <p><b>Previous final 2</b> had six, the announced format: Q1 the same $g_m$/$r_o$ table, Q2 source follower $R_{in}$ and $R_o$, Q3 read a CMOS circuit, Q4 design a CMOS gate, Q5 CS amplifier with an unbypassed $R_S$ (derive, calculate, increase the gain), Q6 CMOS inverter with currents and power.</p>
@@ -168,7 +156,7 @@ SUMMARY = r'''
 <p class="lead">Every examinable topic on one page. Read the bold line first, then the bullets. Final format: two short CMOS (analysis + synthesis), two short amplifier, one long amplifier (CS, CG or CD), one long CMOS inverter.</p>
 <h2 class="sh">Biasing and amplifiers</h2>
 <div class="sum">
-<div class="sc"><h3>1 · Biasing</h3><p class="key">Assume saturation, solve device + KVL, keep $V_{GS}>V_t$, check $V_{DS}\ge V_{OV}$.</p><ul><li>G tied to D: always saturated.</li><li>Current source fixes $I_D$.</li><li>Mirror: $I_2=I_1\frac{(W/L)_2}{(W/L)_1}$.</li></ul></div>
+<div class="sc"><h3>1 · Q-point</h3><p class="key">Assume saturation, solve device + KVL, keep $V_{GS}>V_t$, check $V_{DS}\ge V_{OV}$.</p><ul><li>Step 1 of every amplifier problem.</li><li>Divider: $V_G=V_{DD}\frac{R_{G2}}{R_{G1}+R_{G2}}$.</li></ul></div>
 <div class="sc"><h3>2 · VTC and Q-point</h3><p class="key">Bias in the middle of the steep segment A–B; the slope at Q is the gain.</p><ul><li>Cutoff → saturation (amplifier) → triode.</li><li>Too big a signal clips the output.</li></ul></div>
 <div class="sc"><h3>3 · Small-signal</h3><p class="key">$i_d=g_mv_{gs}$ when $v_{gs}\ll2V_{OV}$.</p><ul><li>$g_m=k_nV_{OV}=\sqrt{2k_nI_D}=2I_D/V_{OV}$</li><li>$r_o=1/(\lambda I_D)=V_A/I_D$</li><li>π-model for CS, T-model when the source has a resistor.</li></ul></div>
 <div class="sc"><h3>4 · CS amplifier</h3><p class="key">$A_v=-g_m(r_o\|R_D\|R_L)\frac{R_{in}}{R_{in}+R_{sig}}$</p><ul><li>$R_{in}=R_{G1}\|R_{G2}$, $R_o=r_o\|R_D$</li><li>$A_i=-g_m(r_o\|R_D\|R_L)\frac{R_{in}}{R_L}$</li><li>Bypassed $R_S$ vanishes in ac.</li></ul></div>
@@ -193,7 +181,7 @@ CHEAT = r'''
 <p>$R_{in}=R_{G1}\|R_{G2}$ · $R_o=r_o\|R_D$</p><p>$A_v=-g_m(r_o\|R_D\|R_L)\dfrac{R_{in}}{R_{in}+R_{sig}}$</p><p>$A_i=A_v\dfrac{R_{sig}+R_{in}}{R_L}$</p>
 <p>$V_{it}=\dfrac{V_{DD}-|V_{tp}|+rV_{tn}}{1+r}$, $r=\sqrt{k_n/k_p}$</p><p>$NM_L=V_{IL}-V_{OL}$, $NM_H=V_{OH}-V_{IH}$</p><p>$V_A=1/\lambda$, $r_o=V_A/I_D$</p></section>
 <section><h3>MOSFET (given)</h3><p>$V_{OV}=V_{GS}-V_t$</p><p>Sat: $i_D=\tfrac12k_n'\tfrac WL V_{OV}^2$</p><p>Triode: $i_D=k_n'\tfrac WL[V_{OV}v_{DS}-\tfrac12v_{DS}^2]$</p><p>$r_o=\dfrac1{\lambda I_D}$</p><p>$g_m=k_n'\tfrac WL V_{OV}=\sqrt{2k_n'\tfrac WL I_D}=\dfrac{2I_D}{V_{OV}}$</p></section>
-<section><h3>Biasing</h3><p>$V_G=V_{DD}\frac{R_{G2}}{R_{G1}+R_{G2}}$, $V_{GS}=V_G-I_DR_S$</p><p>$V_{GS}=\sqrt{2I_D/k_n}+V_t$</p><p>Sat check: $V_{DS}\ge V_{OV}$</p><p>Mirror: $I_2=I_1\frac{(W/L)_2}{(W/L)_1}$</p></section>
+<section><h3>Q-point</h3><p>$V_G=V_{DD}\frac{R_{G2}}{R_{G1}+R_{G2}}$, $V_{GS}=V_G-I_DR_S$</p><p>$V_{GS}=\sqrt{2I_D/k_n}+V_t$</p><p>Sat check: $V_{DS}\ge V_{OV}$</p></section>
 <section><h3>ac procedure</h3><p>Q-point → $g_m$, $r_o$ → ground DC sources → short C → model → redraw → derive.</p><p>$R_o$: set $v_{sig}=0$, look back from the load.</p></section>
 <section><h3>Configurations ($r_o=\infty$)</h3><table class="mini"><tr><th></th><th>$R_{in}$</th><th>$v_o/v_i$</th><th>$R_o$</th></tr><tr><td>CS</td><td>$R_G$</td><td>$-g_mR_D'$</td><td>$R_D$</td></tr><tr><td>CS+$R_s$</td><td>$R_G$</td><td>$\frac{-g_mR_D'}{1+g_mR_s}$</td><td>$R_D$</td></tr><tr><td>CG</td><td>$1/g_m$</td><td>$g_mR_D'$</td><td>$R_D$</td></tr><tr><td>CD</td><td>$R_G$</td><td>$\frac{R_L}{R_L+1/g_m}$</td><td>$1/g_m$</td></tr></table><p class="sm">$R_D'=R_D\|R_L$</p></section>
 <section><h3>Design</h3><p>$A_v\approx-g_mR_D$; $I_D=V_{RD}/R_D$</p><p>$|A_v|^2=2k_nV_{RD}R_D$ → $R_D$</p><p>$R_S=V_{RS}/I_D$, $V_G=V_{GS}+V_S$</p></section>

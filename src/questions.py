@@ -4,37 +4,6 @@
 Q = []
 def q(**k): Q.append(k)
 
-# ---------------- PART A · BIASING ----------------
-q(k='b1', t='Gate tied to drain', part='a', src='class', ref='Rec 18 · 8:10', tags=['Biasing'], img=['b_diode'],
-  q=r'''NMOS with its gate tied to its drain, drain at 5 V, a 10 kΩ source resistor to ground. $V_t=0.8$ V, $k_n'(W/L)=0.1$ mA/V². Find the Q-point.''',
-  steps=[r'''G tied to D means $V_{DS}=V_{GS}$, so $V_{DS}>V_{OV}$ always: the transistor is in <b>saturation</b> whenever it conducts.''',
-         r'''Device equation: $I_D=\tfrac12(0.1\text{m})(V_{GS}-0.8)^2$ … (1)''',
-         r'''Loop equation: $5=V_{GS}+10\text{k}\cdot I_D\Rightarrow I_D=\dfrac{5-V_{GS}}{10\text{k}}$ … (2)''',
-         r'''Equate (1) and (2): $0.5(V_{GS}-0.8)^2=5-V_{GS}\Rightarrow V_{GS}^2+0.4V_{GS}-9.36=0$''',
-         r'''$V_{GS}=2.87$ V or $-3.27$ V. Reject the negative root (below $V_t$).''',
-         r'''$I_D=(5-2.87)/10\text{k}=0.213$ mA'''],
-  a=r'''$V_{GS}=V_{DS}=2.87$ V, $I_D=0.213$ mA''',
-  watch=[r'''Always keep the root with $V_{GS}>V_t$.''', r'''Diode-connected (G = D) is the input transistor of every current mirror.'''])
-
-q(k='b2', t='Current-source bias', part='a', src='class', ref='Rec 18 · 19:40', tags=['Biasing'], img=['b_cs'],
-  q=r'''Gate grounded, $R_D=2$ kΩ to $+5$ V, source fed by a 2 mA current source to $-5$ V. $V_t=1$ V, $k_n'(W/L)=4$ mA/V². Find $V_D$, $V_{GS}$, $V_S$.''',
-  steps=[r'''The current source fixes $I_D=2$ mA.''',
-         r'''Drain: $V_D=5-I_DR_D=5-2\text{m}\times2\text{k}=1$ V''',
-         r'''Saturation: $V_{GS}=\sqrt{\dfrac{2I_D}{k_n'(W/L)}}+V_t=\sqrt{\dfrac{2\times2}{4}}+1=2$ V''',
-         r'''$V_{GS}=V_G-V_S=0-V_S\Rightarrow V_S=-2$ V''',
-         r'''Check: $V_{DS}=1-(-2)=3$ V $>V_{OV}=1$ V ✓ saturation'''],
-  a=r'''$V_D=1$ V, $V_{GS}=2$ V, $V_S=-2$ V''')
-
-q(k='b3', t='Current mirror', part='a', src='class', ref='Rec 18 · 25:00', tags=['Biasing'], img=['b_mir','b_multi'],
-  q=r'''Show how the output current $I_2$ of a two-transistor NMOS current mirror depends on the reference current $I_1$. Then extend it to $n$ outputs.''',
-  steps=[r'''$Q_1$ is diode-connected, so it is in saturation and sets $V_{GS}$ for the reference current $I_1$.''',
-         r'''Both gates and both sources are joined, so $Q_2$ has the same $V_{GS}$.''',
-         r'''$\dfrac{I_1}{I_2}=\dfrac{\tfrac12k_n'(W/L)_1(V_{GS}-V_t)^2}{\tfrac12k_n'(W/L)_2(V_{GS}-V_t)^2}=\dfrac{(W/L)_1}{(W/L)_2}$''',
-         r'''$I_2=I_1\dfrac{(W/L)_2}{(W/L)_1}$ (needs $Q_2$ to stay in saturation).''',
-         r'''Multiple outputs: every transistor sharing that gate line copies the current, $I_n=I_r\dfrac{(W/L)_n}{(W/L)_r}$.'''],
-  a=r'''$I_2=I_1\,\dfrac{(W/L)_2}{(W/L)_1}$''')
-
-# ---------------- PART A · SMALL SIGNAL ----------------
 q(k='a1', t='Why biasing? 5 mV straight into the gate', part='a', src='class', ref='Rec 19 · 12:50', tags=['Small-signal'], img=['a_5mv','ssq'],
   q=r'''An NMOS amplifier with $V_{DD}=5$ V, $R_D=1$ kΩ, $V_t=0.8$ V, $k_n'(W/L)=1$ mA/V². A 5 mV $\sin\omega t$ signal is applied <b>directly</b> to the gate, with no DC. What happens, and how does biasing fix it?''',
   steps=[r'''With only the signal at the gate, $v_{GS}$ never goes above 5 mV, far below $V_t=0.8$ V. The transistor stays in <b>cutoff</b>.''',
@@ -450,9 +419,6 @@ q(k='e6', t='Exam 2 · Q6 · CMOS inverter (VDD = 10 V)', part='c', src='prev', 
 
 # Figure highlights per solution step: 'ids' (space separated, figure 0) or 'n:ids' for figure n; '' = nothing highlighted.
 FS = {
- 'b1': ['tie q', 'q', 'rs tie', 'q rs', 'q', 'rs'],
- 'b2': ['isrc', 'rd vd', 'q', 'gate vs', 'vd vs q'],
- 'b3': ['0:q1 r', '0:q1 q2', '0:q1 q2', '0:q2 i2', '1:qr outs'],
  'a1': ['0:sig q', '0:rd out', '0:bat sig', '1:sat q', '1:vin vout'],
  'a2': ['pa', 'pa', 'pa', 'pa dep', 'pb dep'],
  'a3': ['rg', 'rs', 'rd', 'cc1', 'cc2 rl', 'cs'],
