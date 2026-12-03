@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 const PART={a:'Amplifiers',c:'CMOS'},SRCN={class:'In class',slides:'Slides',hw:'Homework',prev:'Previous final',extra:'Extra (not from class)'},PRS={new:'Not started',rev:'Review',got:'Got it'};
 let ORIG=false;try{ORIG=!!localStorage.forig}catch(e){}
 const FTG=()=>`<button class="ftg" type="button" aria-pressed="${ORIG}" title="Switch every figure between the redrawn version and the original slide, board or notes image">${ORIG?'◧ Redrawn':'◨ Original'}</button>`;
-const fig=(k,cap)=>`<figure class="ph${FIG[k]?'':' only'}">${FIG[k]?FTG():''}<span class="fst" hidden></span>${SVG(k)}<img class="orig" src="${IMG[k]}" alt="original image">${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`;
+const fig=(k,cap)=>`<figure class="ph${FIG[k]?'':' only'}${IMG[k]?'':' noorig'}">${FIG[k]&&IMG[k]?FTG():''}<span class="fst" hidden></span>${SVG(k)}${IMG[k]?`<img class="orig" src="${IMG[k]}" alt="original image">`:''}${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`;
 
 document.querySelectorAll('figure[data-f]').forEach(f=>{const k=f.dataset.f;f.insertAdjacentHTML('afterbegin',(FIG[k]?FTG():'')+SVG(k)+`<img class="orig" src="${IMG[k]}" alt="original image">`);if(!FIG[k])f.classList.add('only')});
 function setOrig(o){ORIG=o;document.body.classList.toggle('orig',o);document.querySelectorAll('.ftg').forEach(b=>{b.textContent=o?'◧ Redrawn':'◨ Original';b.setAttribute('aria-pressed',o)});try{localStorage.forig=o?1:''}catch(e){}}

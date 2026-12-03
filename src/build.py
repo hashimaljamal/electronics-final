@@ -18,7 +18,8 @@ def figs(html):
 keys = {q['k'] for q in Q}
 for m in re.findall(r'\[\[(\w+)\|', LESSONS): assert m in keys, m
 for q in Q:
-    for i in q['img']: assert i in IMG, i
+    for i in q['img']:
+        if i not in IMG: print('note: no original image for', i)
 used = {i for q in Q for i in q['img']} | set(re.findall(r'\{\{(?:fig|src):(\w+)', LESSONS + EQ))
 IMG = {k: v for k, v in IMG.items() if k in used}
 
@@ -27,7 +28,7 @@ extra = '''<style>
 figure.ph{margin:10px 0;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:10px}
 figure.ph svg.dg{display:block;width:100%;height:auto;margin:0 auto;padding:4px}
 figure.ph img.orig{display:none;width:100%;height:auto;max-width:640px;margin:0 auto;background:#fff;border-radius:6px}
-body.orig figure.ph svg.dg{display:none}body.orig figure.ph img.orig,figure.ph.only img.orig{display:block}
+body.orig figure.ph svg.dg{display:none}body.orig figure.ph.noorig svg.dg{display:block}body.orig figure.ph img.orig,figure.ph.only img.orig{display:block}
 figure.ph figcaption{font-size:13px;color:var(--mut);margin-top:6px;text-align:center}
 .ls .tx figure.ph{display:inline-block;vertical-align:top;width:calc(50% - 8px);margin-right:8px}
 @media(max-width:760px){.ls .tx figure.ph{width:100%;margin-right:0}}

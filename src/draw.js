@@ -65,7 +65,7 @@ function csAmp(o={}){const n=Object.assign({sig:'vsig',rsig:'Rsig',c1:'CC1',c2:'
  r+=Gs('sig',VAC(x0,180,n.sig)+P(`M${x0} 169V${yg}`)+rh(x0,cc?xg-56:xg,yg,n.rsig))+P(`M${x0} 191V${yb}`);
  if(cc)r+=Gs('cc1',CH(xg-56,xg,yg,n.c1));
  if(bias)r+=Gs('rg',rv(xg,34,yg,n.r1,-10)+rv(xg,yg,yb,n.r2,-10)+D(xg,yg))+P(`M${xg} 34H${xd}`)+D(xd,34);
- r+=Gs('q',P(`M${xg} ${yg}H${xt}`)+T('nmos',xt,yg,{ds:false}))+Gs('vdd',TERM(xd,24,'VDD','middle',0,-8))+P(`M${xd} 27V34`)+Gs('rd',rv(xd,34,yg-12,n.rd,-10))+D(xd,yo);
+ r+=Gs('q',P(`M${xg} ${yg}H${xt}`)+T('nmos',xt,yg,{ds:false}))+Gs('vdd',TERM(xd,24,n.vdd||'VDD','middle',0,-8))+P(`M${xd} 27V34`)+Gs('rd',rv(xd,34,yg-12,n.rd,-10))+D(xd,yo);
  r+=cc?Gs('cc2',CH(xd,xo,yo,n.c2)):P(`M${xd} ${yo}H${xo}`);
  if(rl)r+=Gs('rl',rv(xo,yo,yb,n.rl))+D(xo,yo);
  r+=Gs('out',P(`M${xo} ${yo}H${xo+26}`)+OUT(xo+29,yo,n.vo));
@@ -183,6 +183,12 @@ const FIG={
  pwr:[invC(50,{in:'Vin',out:'Vout',cl:true}),300,220],
  invlo:[invC(80,{vin:'vI = 0'})+invEq(330,false),440,220],
  invhi:[invC(80,{vin:'vI = VDD'})+invEq(330,true),440,220],
+ sfq:(()=>{let r=Gs('sig',VAC(60,130,'vsig')+P('M60 119V60H127'))+P('M60 141V220H240')+Gs('gs',`<circle cx="130" cy="60" r="2.6"/>`+X(130,46,'G','ta','middle')+PM(138,82,'+')+X(144,100,'vgs')+PM(138,118,'−')+`<circle cx="130" cy="130" r="2.6"/>`)+P('M133 130H200')+P('M200 40H270')+X(206,30,'D (ac ground)','m')+Gs('dep',P('M200 40V73M200 97V130')+DEP(200,85,'gm·vgs'))+Gs('ro',rv(270,40,130,'ro'))+P('M200 130H320')+D(200,130)+D(240,130)+D(270,130)+X(196,148,'S','ta','end')+Gs('rs',rv(240,130,220,'Rs'))+Gs('out',P('M270 130H320')+OUT(323,130,'vo'))+GND(150,220);return[r,370,246]})(),
+ e5ac:(()=>{let r=Gs('sig',VAC(40,120,'vsig')+P('M40 109V60')+rh(40,110,60,'Rsig'))+P('M110 60H177')+Gs('rin',rv(140,60,200,'RG1‖RG2',-10))+D(140,60)+Gs('gs',`<circle cx="180" cy="60" r="2.6"/>`+X(180,46,'G','ta','middle')+PM(188,84,'+')+X(194,100,'vgs')+PM(188,118,'−')+`<circle cx="180" cy="134" r="2.6"/>`)+P('M183 134H270')+X(176,152,'S','ta','end')+P('M270 40H460')+Gs('dep',P('M270 40V72M270 96V134')+DEP(270,84,'gm·vgs'))+Gs('ro',P('M270 40H330M270 134H330')+rv(330,40,134,'ro'))+D(270,134)+Gs('rs',rv(270,134,200,'RS',-10))+Gs('rd',rv(400,40,200,'RD'))+Gs('rl',rv(450,40,200,'RL'))+Gs('out',P('M450 40H480')+OUT(483,40,'vo'))+D(270,40)+D(330,40)+D(400,40)+P('M40 131V200H450')+GND(200,200)+X(270,28,'D','ta','middle');return[r,520,226]})(),
+ e3:gate(p(s('A','B'),s('C',p('A','B'))),p(s('A','B'),s('C',p('A','B')))),
+ e4:gate(s(p('A','B'),p('C','D')),p(s('A','B'),s('C','D'))),
+ e5:csAmp({byp:false,n:{rsig:'Rsig 2k',r1:'RG1 300k',r2:'RG2 200k',rd:'RD 3k',rs:'RS 2k',rl:'RL 3k',vdd:'12 V'}}),
+ e6vtc:invGraph(10,1,{seg:true,nm:true,vtl:'1',vddl:'10',vohl:'10',al:'6',bl:'4',vml:'5'}),
  vtc:nmosVTC(),ssq:nmosVTC({q:true}),early:earlyG(),
  invvtc:invGraph(5,1,{seg:true,reg:true}),
  nm:invGraph(5,1,{nm:true,vml:'VM = VDD/2'}),

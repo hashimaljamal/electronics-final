@@ -53,7 +53,7 @@ q(k='a2', t='Deriving gm (small-signal)', part='a', src='class', ref='Rec 19 · 
          r'''$g_m=\dfrac{\partial i_D}{\partial v_{GS}}\Big|_Q=k_n'\tfrac WL V_{OV}=\sqrt{2k_n'\tfrac WL I_D}=\dfrac{2I_D}{V_{OV}}$'''],
   a=r'''$g_m=k_n'\frac WL V_{OV}=\sqrt{2k_n'\frac WL I_D}=\dfrac{2I_D}{V_{OV}}$''')
 
-q(k='p1', t='Exam Q1 · gm, ro, VA table', part='a', src='prev', ref='Previous final · Q1 (10%)', tags=['Small-signal'], img=[],
+q(k='p1', t='Exam 1 · Q1 · gm, ro, VA table', part='a', src='prev', ref='Previous final 1 · Q1 (10%)', tags=['Small-signal'], img=[],
   q=r'''For a suitably biased NMOS with $k_n'(W/L)=1$ mA/V² and $V_{tn}=1$ V, complete the table.
 <table class="mini qtab"><tr><th></th><th>Column 1</th><th>Column 2</th></tr><tr><td>$V_{GS}$ (V)</td><td>2.5</td><td>?</td></tr><tr><td>$\lambda$ (V⁻¹)</td><td>0.100</td><td>?</td></tr><tr><td>$V_A$ (V)</td><td>?</td><td>100</td></tr><tr><td>$I_D$ (mA)</td><td>?</td><td>0.1</td></tr><tr><td>$r_o$ (Ω)</td><td>?</td><td>?</td></tr><tr><td>$g_m$ (mA/V)</td><td>?</td><td>?</td></tr></table>''',
   steps=[r'''<b>Column 1.</b> $V_{OV}=2.5-1=1.5$ V, $g_m=k_n'\tfrac WL V_{OV}=1.5$ mA/V''',
@@ -63,7 +63,7 @@ q(k='p1', t='Exam Q1 · gm, ro, VA table', part='a', src='prev', ref='Previous f
          r'''$g_m=\sqrt{2(1\text{m})(0.1\text{m})}=0.447$ mA/V''',
          r'''$V_{OV}=2I_D/g_m=0.2/0.447=0.447$ V, so $V_{GS}=1.447$ V'''],
   a=r'''Col 1: $V_A=10$ V, $I_D=1.125$ mA, $r_o=8.89$ kΩ, $g_m=1.5$ mA/V · Col 2: $V_{GS}=1.45$ V, $\lambda=0.01$, $r_o=1$ MΩ, $g_m=0.447$ mA/V''',
-  watch=[r'''$r_o$ is in Ω in the table: 8889 Ω and $10^6$ Ω.''', r'''Your notes match this answer ✓'''])
+  watch=[r'''$r_o$ is in Ω in the table: 8889 Ω and $10^6$ Ω.''', r'''Your notes match this answer ✓''', r'''The same table is Q1 of the second past final. That worked solution gives $V_{GS}=0.55$ V for column 2, which is wrong: $(V_{GS}-1)^2=0.2$ gives $V_{GS}=1+0.447=1.447$ V.'''])
 
 q(k='h39', t='HW 6.39 · gm and ro', part='a', src='hw', ref='HW5', tags=['Small-signal'], img=[],
   q=r'''$\mu_nC_{ox}=0.4$ mA/V², $W/L=20$, $V_t=0.5$ V, $V_A=5$ V. Find $g_m$ and $r_o$ when (a) $V_{GS}=0.75$ V, (b) $I_D=0.5$ mA.''',
@@ -131,7 +131,7 @@ q(k='a7', t='Design a CS amplifier for Av = −10', part='a', src='class', ref='
          r'''From Rec 22: the 5/5/5 split is only a starting point. Any $V_{DS}$ that keeps the transistor in saturation is fine; check the gain afterwards. $R_{G1}+R_{G2}$ can be any MΩ value (it sets $R_{in}\gg R_{sig}$); GΩ resistors are hard to buy.''',
          r'''If $\lambda$ is not given, take $\lambda=0$ (Rec 22).'''])
 
-q(k='p4', t='Exam Q4 · CS analysis and design', part='a', src='prev', ref='Previous final · Q4 (40%)', tags=['CS amplifier','Design'], img=['cs','csac'],
+q(k='p4', t='Exam 1 · Q4 · CS analysis and design', part='a', src='prev', ref='Previous final 1 · Q4 (40%)', tags=['CS amplifier','Design'], img=['cs','csac'],
   q=r'''For the common-source amplifier: (A) draw the ac equivalent circuit; (B) derive $R_{in}$, $A_v$, $R_o$, $A_i$; (C) design it for $V_{DD}=20$ V, $A_v=-15$, $R_L=2$ MΩ, $R_{sig}=0.1$ kΩ, $V_{DSQ}=10$ V, $V_{tn}=0.8$ V, $k_n'(W/L)=1$ mA/V², $\lambda=0$; (D) calculate $R_{in}$, $R_o$, $A_i$.''',
   steps=[r'''(A) Short capacitors, ground $V_{DD}$: $R_{sig}$ → gate with $R_{G1}\parallel R_{G2}$ to ground; drain: $g_mv_{gs}\parallel r_o\parallel R_D\parallel R_L$; source at ac ground ($C_S$).''',
          r'''(B) $R_{in}=R_{G1}\|R_{G2}$, $A_v=-g_m(r_o\|R_D\|R_L)\frac{R_{in}}{R_{in}+R_{sig}}$, $R_o=r_o\|R_D$, $A_i=A_v\frac{R_{sig}+R_{in}}{R_L}$''',
@@ -268,7 +268,7 @@ q(k='c3', t='CMOS NAND gate', part='c', src='class', ref='Rec 23 · 17:40', tags
          r'''Only AB = 11 closes the series NMOS path and opens both PMOS → Y = 0'''],
   a=r'''PUN: PMOS in parallel · PDN: NMOS in series · Y = 1,1,1,0''')
 
-q(k='p2', t='Exam Q2 · Derive the logic function', part='c', src='prev', ref='Previous final · Q2 (10%) = class Rec 23 · 21:30 = slide 15', tags=['Logic gates'], img=['cx'],
+q(k='p2', t='Exam 1 · Q2 · Derive the logic function', part='c', src='prev', ref='Previous final 1 · Q2 (10%) = class Rec 23 · 21:30 = slide 15', tags=['Logic gates'], img=['cx'],
   q=r'''Derive the logic function of the CMOS circuit ($Q_{PA}$ … $Q_{PD}$ on top, $Q_{NA}$ … $Q_{ND}$ below).''',
   steps=[r'''Read the PDN (it gives $\overline Y$). $Q_{NA}$ is in series with the rest; below it $Q_{NB}$ is in parallel with ($Q_{NC}$ series $Q_{ND}$).''',
          r'''$\overline Y=A\cdot(B+C\cdot D)$''',
@@ -314,7 +314,7 @@ q(k='c8', t='CMOS XOR', part='c', src='slides', ref='Slide 16 · Fig 14.10 (not 
          r'''Two inverters (not shown) make $\bar A$ and $\bar B$; here the PUN and PDN are not duals of each other.'''],
   a=r'''PUN: two series pairs in parallel · PDN: $AB\parallel\bar A\bar B$ · needs $\bar A$, $\bar B$''')
 
-q(k='p3', t='Exam Q3 · Design Y = NOT[A(B+C)+D]', part='c', src='prev', ref='Previous final · Q3 (10%)', tags=['Logic gates'], img=['q3'],
+q(k='p3', t='Exam 1 · Q3 · Design Y = NOT[A(B+C)+D]', part='c', src='prev', ref='Previous final 1 · Q3 (10%)', tags=['Logic gates'], img=['q3'],
   q=r'''Design the CMOS circuit to realise $Y=\overline{A(B+C)+D}$.''',
   steps=[r'''PDN from $\overline Y=A(B+C)+D$: [$Q_A$ series ($Q_B\|Q_C$)] in parallel with $Q_D$''',
          r'''$Y=\overline{A(B+C)}\cdot\bar D=(\bar A+\bar B\bar C)\,\bar D$''',
@@ -346,7 +346,7 @@ q(k='i2', t='Derive the transition voltage Vit', part='c', src='class', ref='Rec
   a=r'''$V_{it}=\dfrac{V_{DD}-|V_{tp}|+\sqrt{\frac{k_n}{k_p}}\,V_{tn}}{1+\sqrt{\frac{k_n}{k_p}}}$''',
   watch=[r'''Matched ($r=1$) and $V_{tn}=|V_{tp}|$ gives $V_{it}=V_{DD}/2$.'''])
 
-q(k='p5', t='Exam Q5 · CMOS inverter (VDD = 3.3 V)', part='c', src='prev', ref='Previous final · Q5 (30%)', tags=['Inverter'], img=['inv','p5vtc'],
+q(k='p5', t='Exam 1 · Q5 · CMOS inverter (VDD = 3.3 V)', part='c', src='prev', ref='Previous final 1 · Q5 (30%)', tags=['Inverter'], img=['inv','p5vtc'],
   q=r'''$V_{tn}=1$ V, $V_{tp}=-1$ V, $V_{DD}=3.3$ V, $k_n'=k_p'=40$ µA/V², $(W/L)_n=(W/L)_p=2$. (A) $Y$ when $X=0$; (B) $Y$ when $X=1.2$ V; (C) $Y$ when $X=V_{DD}$; (D) derive $X_t$; (E) calculate $X_t$; (F) noise margins; (G) sketch the VTC; (H) what happens to $X_t$ if $(W/L)_n>(W/L)_p$?''',
   steps=[r'''(A) NMOS off, PMOS on: $Y=V_{DD}=3.3$ V''',
          r'''(B) $X=1.2>V_{tn}$: NMOS saturation, PMOS triode. $k_n=k_p=80$ µA/V². $\tfrac12(0.2)^2=1.1\,u-\tfrac12u^2$ with $u=V_{SD}=3.3-Y$''',
@@ -372,6 +372,73 @@ q(k='i3', t='Power: CMOS vs NMOS-resistor inverter', part='c', src='hw', ref='AD
          r'''Simulation: 1.25 mW average for NMOS vs 0.31 mW for CMOS, about 4× less.'''],
   a=r'''$P_{dyn}=0.25$ mW · CMOS has no static current; the resistor inverter wastes 2.26 mW whenever its output is low''',
   watch=[r'''$C_L=C_{GD1}+C_{GD2}+C_{DB1}+C_{DB2}+C_{G3}+C_{G4}+C_W$: the next gate's inputs and the wire add to the load.'''])
+
+# ---------------- PREVIOUS FINAL #2 (rebuilt from a worked solution; question sheet not available) ----------------
+q(k='e2', t='Exam 2 · Q2 · Source follower: Rin and Ro', part='a', src='prev', ref='Previous final 2 · Q2 (short)', tags=['CG / CD','Small-signal'], img=['sfq'],
+  q=r'''Small-signal circuit of a source follower: $v_{sig}$ drives the gate; $g_mv_{gs}$ and $r_o$ sit between the drain (ac ground) and the source; $R_s$ goes from the source to ground; the output $v_o$ is taken at the source. Find (A) $R_{in}$ and (B) $R_o$.<br><small class="mut">Rebuilt from a worked solution; the question sheet was not included.</small>''',
+  steps=[r'''(A) The gate is an open circuit: no current flows into it, so $R_{in}=\infty$''',
+         r'''(B) For $R_o$: set $v_{sig}=0$ (gate grounded) and apply a test voltage $v_x$ at the source''',
+         r'''$v_{gs}=0-v_x=-v_x$, so the dependent source carries $g_mv_{gs}=-g_mv_x$: a current $g_mv_x$ leaves the source node toward the drain''',
+         r'''KCL at the source: $i_x=\dfrac{v_x}{R_s}+\dfrac{v_x}{r_o}+g_mv_x$''',
+         r'''$R_o=\dfrac{v_x}{i_x}=R_s\parallel r_o\parallel\dfrac1{g_m}\approx\dfrac1{g_m}$ (small: a good buffer)'''],
+  a=r'''$R_{in}=\infty$ · $R_o=R_s\parallel r_o\parallel\dfrac1{g_m}$''',
+  watch=[r'''The worked solution has $R_{in}=0$ Ω and $R_o=R_s$. Both are wrong: the gate draws no current ($R_{in}=\infty$), and the dependent source behaves like a $1/g_m$ resistor at the source, in parallel with $R_s$ and $r_o$.'''])
+
+q(k='e5', t='Exam 2 · Q5 · CS amplifier with an unbypassed RS', part='a', src='prev', ref='Previous final 2 · Q5 (long)', tags=['CS amplifier'], img=['e5','e5ac'],
+  q=r'''CS amplifier: $V_{DD}=12$ V, $R_{G1}=300$ kΩ, $R_{G2}=200$ kΩ, $R_{sig}=2$ kΩ, $R_D=3$ kΩ, $R_S=2$ kΩ (<b>not</b> bypassed), $R_L=3$ kΩ, $V_t=1$ V, $k_n'(W/L)=20$ mA/V², $\lambda=0$. (A) Draw the ac equivalent circuit. (B) Derive $R_{in}$, $A_v$, $R_o$, $A_i$. (C) Calculate them. (D) How can the gain be increased?<br><small class="mut">Values read from a worked solution; the question sheet was not included.</small>''',
+  steps=[r'''(A) Short the capacitors and ground $V_{DD}$. $R_S$ stays in the source because it is not bypassed (second figure).''',
+         r'''(B) $R_{in}=R_{G1}\parallel R_{G2}$''',
+         r'''With $R_S$ in the source: $v_{gs}=v_g-g_mv_{gs}R_S\Rightarrow v_{gs}=\dfrac{v_g}{1+g_mR_S}$''',
+         r'''$v_o=-g_mv_{gs}(R_D\parallel R_L)\Rightarrow A_v=-\dfrac{g_m(R_D\parallel R_L)}{1+g_mR_S}\cdot\dfrac{R_{in}}{R_{in}+R_{sig}}$''',
+         r'''$R_o=R_D$ (with $r_o=\infty$); $A_i=A_v\dfrac{R_{sig}+R_{in}}{R_L}$''',
+         r'''(C) Q-point: $V_G=12\cdot\frac{200}{500}=4.8$ V, and $V_{GS}=4.8-2\text{k}\cdot I_D$ with $I_D=10\text{m}(V_{GS}-1)^2$''',
+         r'''Solve: $V_{OV}=0.412$ V, $V_{GS}=1.41$ V, $I_D=1.69$ mA; $V_D=6.92$ V, $V_S=3.39$ V, $V_{DS}=3.53$ V $>V_{OV}$ ✓''',
+         r'''$g_m=k_n'(W/L)V_{OV}=8.23$ mA/V, so $1+g_mR_S=17.5$''',
+         r'''$R_{in}=120$ kΩ; $A_v=-\dfrac{8.23\text{m}\times1.5\text{k}}{17.5}\times\dfrac{120}{122}=-0.70$; $R_o=3$ kΩ; $A_i=-0.70\times\dfrac{122\text{k}}{3\text{k}}=-28.3$''',
+         r'''(D) Bypass $R_S$ with a capacitor $C_S$: the $1+g_mR_S$ term disappears and $A_v=-g_m(R_D\parallel R_L)\frac{R_{in}}{R_{in}+R_{sig}}=-12.1$, about 17 times larger. $R_S$ still sets the DC bias.'''],
+  a=r'''$R_{in}=120$ kΩ · $A_v\approx-0.70$ · $R_o=3$ kΩ · $A_i\approx-28.3$ · with $R_S$ bypassed $A_v\approx-12.1$''',
+  watch=[r'''The worked solution assumes $V_D=6$ V, giving $I_D=2$ mA and $V_{GS}=0.8$ V, below $V_t$: the transistor would be off (the solution itself asks "less than $V_{tn}$?"). Find the Q-point from the circuit instead.''',
+         r'''It also leaves $R_S$ out of the gain ($-13.19$) even though $R_S$ is unbypassed; that formula only applies after part D's bypass capacitor. With its $g_m=8.94$ mA/V, the correct unbypassed gain is still about $-0.70$.''',
+         r'''If the paper really gave $V_D=6$ V, keep $I_D=2$ mA but get $V_{GS}$ from the device equation ($1.45$ V); the method is unchanged.'''])
+
+q(k='e3', t='Exam 2 · Q3 · Read Y̅ = AB + C(A + B)', part='c', src='prev', ref='Previous final 2 · Q3 (10 marks, analysis)', tags=['Logic gates'], img=['e3'],
+  q=r'''Derive the logic function of the CMOS circuit.<br><small class="mut">The question sheet was not included; the worked solution starts from $\overline Y=AB+C(A+B)$, and the circuit drawn is the one that gives it.</small>''',
+  steps=[r'''Read the PDN: ($A$ series $B$) in parallel with [$C$ series ($A\parallel B$)]''',
+         r'''$\overline Y=AB+C(A+B)$''',
+         r'''Complement with De Morgan: $Y=\overline{AB}\cdot\overline{C(A+B)}=(\bar A+\bar B)(\bar C+\bar A\bar B)$''',
+         r'''Multiply out: $Y=\bar A\bar B+\bar C(\bar A+\bar B)$. The PUN has the same shape as the PDN with complemented inputs.''',
+         r'''Meaning: $\overline Y=1$ when at least two inputs are 1 (the majority, or carry, function), so $Y=1$ when at least two inputs are 0.'''],
+  a=r'''$Y=\overline{AB+C(A+B)}=\bar A\bar B+\bar C(\bar A+\bar B)$''',
+  watch=[r'''The worked solution's answer is correct ✓''',
+         r'''This is the one gate where the PUN and PDN look identical: the majority function is its own dual.'''])
+
+q(k='e4', t='Exam 2 · Q4 · Design Y = NOT(AB + CD)', part='c', src='prev', ref='Previous final 2 · Q4 (10 marks, synthesis)', tags=['Logic gates'], img=['e4'],
+  q=r'''Design the CMOS circuit that realises $Y=\overline{AB+CD}$.''',
+  steps=[r'''PDN from $\overline Y=AB+CD$: ($A$ series $B$) in parallel with ($C$ series $D$)''',
+         r'''De Morgan: $Y=\overline{AB}\cdot\overline{CD}=(\bar A+\bar B)(\bar C+\bar D)$''',
+         r'''PUN: ($A\parallel B$) in series with ($C\parallel D$)''',
+         r'''8 transistors; the PUN is the dual of the PDN'''],
+  a=r'''PDN: $(A\text{ ser }B)\parallel(C\text{ ser }D)$ · PUN: $(A\parallel B)$ series $(C\parallel D)$''',
+  watch=[r'''Matches the worked solution ✓'''])
+
+q(k='e6', t='Exam 2 · Q6 · CMOS inverter (VDD = 10 V)', part='c', src='prev', ref='Previous final 2 · Q6 (long)', tags=['Inverter','Power'], img=['inv','e6vtc'],
+  q=r'''$V_{tn}=1$ V, $V_{tp}=-1$ V, $V_{DD}=10$ V, $k_n'=k_p'=50$ µA/V², $(W/L)_n=(W/L)_p=2$. Find $Y$ for $X=0$, 4 V, 7 V and $V_{DD}$; the current and power at $X=4$ V and $X=7$ V; derive and calculate $X_t$; $V_{IL}$ and $V_{IH}$; sketch the VTC; what happens to $X_t$ if $(W/L)_n>(W/L)_p$?<br><small class="mut">Parts A–K rebuilt from a worked solution; the question sheet was not included.</small>''',
+  steps=[r'''(A) $X=0$: NMOS off, PMOS on: $Y=V_{DD}=10$ V''',
+         r'''(B) $X=4$ V: NMOS saturation, PMOS triode. $k=k'(W/L)=100$ µA/V². $\tfrac12(4-1)^2=(10-4-1)z-\tfrac12z^2$, with $z=V_{SD}$''',
+         r'''$z^2-10z+9=0\Rightarrow z=1$ or 9. Triode needs $z\lt V_{SG}-|V_{tp}|=5$, so $z=1$ V and $Y=9$ V''',
+         r'''(C) $I_D=\tfrac12(100\mu)(3)^2=450$ µA. Power in $Q_P$: $V_{SD}I_D=0.45$ mW ($Q_N$: $9\times450\mu=4.05$ mW; from the supply: $10\times450\mu=4.5$ mW)''',
+         r'''(D) $X=7$ V: NMOS triode, PMOS saturation: $100\mu[6y-\tfrac12y^2]=\tfrac12(100\mu)(10-7-1)^2\Rightarrow y^2-12y+4=0$''',
+         r'''$y=0.343$ V or 11.66 V. Triode needs $y\lt V_{OVn}=6$ V, so $Y=0.343$ V''',
+         r'''(E) $I_D=\tfrac12(100\mu)(2)^2=200$ µA. Power in $Q_N$: $0.343\times200\mu=68.6$ µW (from the supply: $10\times200\mu=2$ mW)''',
+         r'''(F) $X=V_{DD}$: NMOS on, PMOS off: $Y=0$''',
+         r'''(G, H) Both saturated: $X_t=\dfrac{V_{DD}-|V_{tp}|+rV_{tn}}{1+r}$, $r=\sqrt{k_n/k_p}=1$, so $X_t=\dfrac{10-1+1}{2}=5$ V''',
+         r'''(I) $V_{IL}=\tfrac18(30+2)=4$ V, $V_{IH}=\tfrac18(50-2)=6$ V; $NM_L=NM_H=4$ V''',
+         r'''(J) VTC: 10 V up to $X=1$ V, vertical at 5 V between $Y=6$ V and 4 V, 0 V from $X=9$ V''',
+         r'''(K) $(W/L)_n>(W/L)_p\Rightarrow r>1\Rightarrow X_t$ decreases'''],
+  a=r'''$Y$ = 10 V, 9 V, 0.343 V, 0 V · $I_D$ = 450 µA and 200 µA · $X_t=5$ V · $V_{IL}=4$ V, $V_{IH}=6$ V · $X_t$ decreases''',
+  watch=[r'''Part E of the worked solution uses $(6-1)$ for $V_{OV}$; at $X=7$ V, $V_{OV}=7-1=6$ V. Correctly, $I_D=200$ µA (check with the PMOS: $\tfrac12\cdot100\mu\cdot2^2$), not 166 µA, and $P=68.6$ µW.''',
+         r'''It is not clear whether "power" means one transistor or the whole inverter; the solution uses $V_{DS}I_D$ of one transistor. If unsure, give both.''',
+         r'''Everything else matches the worked solution ✓'''])
 
 # Figure highlights per solution step: 'ids' (space separated, figure 0) or 'n:ids' for figure n; '' = nothing highlighted.
 FS = {
@@ -408,6 +475,11 @@ FS = {
  'i3': ['cl', 'qp qn', '', ''],
  'x1': ['rd q', 'rd rs q', 'rd', 'rs', 'q gate', 'gate', 'rs sig'],
  'x2': ['rs', 'q', 'rg', 'q rs', 'q', 'rg rs rl out', 'rs q'],
+ 'e2': ['sig gs', 'out', 'dep gs', 'rs ro dep', 'rs ro dep out'],
+ 'e5': ['1:sig rin gs dep ro rs rd rl out', '1:rin', '1:gs rs dep', '1:dep rd rl out sig', '1:rd rl', '0:rg rs q', '0:q rd rs', '0:q rs', '1:rin out rd rl', '0:rs'],
+ 'e3': ['pdn', 'pdn', '', 'pun', 'pun pdn'],
+ 'e4': ['pdn', '', 'pun', 'pun pdn'],
+ 'e6': ['0:qp out', '0:qn qp', '0:qp out', '0:qp qn', '0:qn qp', '0:qn out', '0:qn', '0:qn out', '1:c4 seg', '1:nm', '1:c1 c3 c4 c5 c2 seg', '1:c4'],
 }
 for _q in Q:
     if _q['k'] in FS:

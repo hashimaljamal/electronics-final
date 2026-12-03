@@ -1,6 +1,6 @@
 # Static tab content. {{fig:key|caption}} becomes an image figure; [[qk|label]] becomes a "Practice" link.
 LESSONS = r'''
-<div class="tx map"><h3>Lesson map</h3><p class="mut">Built from lectures 18–24 (boards and transcripts), the slides (Lectures 8 and 9), HW5, ADS Assignment 4 and the previous final. Each lesson ends with links to the matching practice questions.</p>
+<div class="tx map"><h3>Lesson map</h3><p class="mut">Built from lectures 18–24 (boards and transcripts), the slides (Lectures 8 and 9), HW5, ADS Assignment 4 and two previous finals. Each lesson ends with links to the matching practice questions.</p>
 <div class="tip"><b>The final, in the professor's words (end of Lecture 24):</b> six questions in the full two hours, on everything after Midterm 2, but you need to know the MOSFET well.
 <ul><li><b>Two short CMOS questions, 10 marks each:</b> one <i>analysis</i> (given a circuit, find $Y$ from the PUN or PDN) and one <i>synthesis</i> (given an expression, design the circuit).</li>
 <li><b>Two short amplifier questions.</b> In Lecture 22 he said "one or two questions, 50 marks" will come from the amplifier chapter: analysis of CS, CG and CD (all four parameters) <b>and design</b> of CS, CG or CD.</li>
@@ -48,7 +48,7 @@ LESSONS = r'''
 <li>$g_m=k_n'\frac WL V_{OV}=\sqrt{2k_n'\frac WL I_D}=\dfrac{2I_D}{V_{OV}}$. Pick the form that uses what you know.</li>
 <li>Channel-length modulation: $r_o=\dfrac1{\lambda I_D}=\dfrac{|V_A|}{I_D}$, with $V_A=1/\lambda$. $\lambda=0$ means $r_o=\infty$.</li></ul>
 {{fig:early|Early voltage and ro (slide 17)}}
-<p class="pq">Practice: [[a2|Deriving gm]] [[p1|Exam Q1 table]] [[h39|HW 6.39]]</p></div></section>
+<p class="pq">Practice: [[a2|Deriving gm]] [[p1|Exam 1 Q1 table]] [[h39|HW 6.39]]</p></div></section>
 
 <section class="ls" id="L6"><h2>6. π-model and T-model</h2><div class="tx">
 <ul><li><b>π-model</b>: open circuit at the gate, $g_mv_{gs}$ from drain to source, $r_o$ in parallel. Best when the source is grounded (CS).</li>
@@ -78,7 +78,7 @@ LESSONS = r'''
 <p class="mut">$r_o$ neglected. Multiply by $\frac{R_{in}}{R_{in}+R_{sig}}$ for the overall gain $v_o/v_{sig}$. With the class bias circuits: CG has $R_{in}=R_S\|\frac1{g_m}$; CD has $R_L\to R_S\|R_L$ and $R_o=R_S\|\frac1{g_m}$.</p>
 <p class="tip">The professor set CG and CD as take-home problems and said the final's long amplifier problem "can be common source, common gate or common drain". The practice tab has full $R_{in}$, $A_v$, $R_o$, $A_i$ derivations for both class circuits.</p>
 {{fig:csrs|CS with source resistance, T-model (slide 26)}}{{fig:cg|Common gate (slide 28)}}{{fig:cd|Common drain / source follower (slide 30)}}
-<p class="pq">Practice: [[s1|CS with RS]] [[h25|HW 6.25]] [[s2|Common gate]] [[h82|HW 6.82]] [[s3|Common drain]]</p></div></section>
+<p class="pq">Practice: [[s1|CS with RS]] [[h25|HW 6.25]] [[s2|Common gate]] [[h82|HW 6.82]] [[s3|Common drain]] [[e2|Exam 2 Q2]] [[e5|Exam 2 Q5]]</p></div></section>
 
 <section class="ls" id="L10"><h2>10. Amplifier design</h2><div class="tx">
 <ol><li>Approximate the gain: with $r_o=\infty$, $R_L\gg R_D$, $R_{in}\gg R_{sig}$: $A_v\approx-g_mR_D$. A single MOSFET stage usually gives a gain below about 15; more needs two cascaded stages.</li>
@@ -88,7 +88,7 @@ LESSONS = r'''
 <li>Choose $R_{G1}+R_{G2}$ in the MΩ range (keeps $R_{in}\gg R_{sig}$) and split it to get $V_G$.</li></ol>
 <p class="tip"><b>From Lecture 22:</b> the 5/5/5 split is only a starting point. Any $V_{DS}$ that keeps the transistor in saturation is fine (6 V or 7 V: "be my guest"); then check the gain. $R_{G1}+R_{G2}$ can be any MΩ value: they set $R_{in}$, which must be $\gg R_{sig}$, and GΩ resistors are hard to buy. If $\lambda$ is not given, take $\lambda=0$. You may be asked to design CS, CG or CD.</p>
 <p class="tip">Why $R_S$? $V_t$, $C_{ox}$ and $W/L$ vary between devices and with temperature (slide 35). A fixed $V_{GS}$ gives a different $I_D$ for each device; $R_S$ adds negative feedback that holds $I_D$ steady.</p>
-<p class="pq">Practice: [[a7|Design for −10]] [[p4|Exam Q4 design]] [[h91|HW 6.91]] [[x1|Extra: CG design]] [[x2|Extra: CD design]]</p></div></section>
+<p class="pq">Practice: [[a7|Design for −10]] [[p4|Exam 1 Q4 design]] [[h91|HW 6.91]] [[x1|Extra: CG design]] [[x2|Extra: CD design]]</p></div></section>
 
 <h2 class="part">Part C · CMOS logic circuits</h2>
 <section class="ls" id="L11"><h2>11. The MOSFET as a switch</h2><div class="tx">
@@ -114,7 +114,7 @@ LESSONS = r'''
 <p><b>Analysis</b>, given the circuit:</p>
 <ol><li>Read the PDN: series = AND, parallel = OR, gives $\overline Y$.</li><li>Complement to get $Y$.</li><li>Check against the PUN read with complemented inputs.</li></ol>
 {{fig:cx|$Y=\overline{A(B+CD)}$: class example, slide 15 and previous exam Q2}}
-<p class="pq">Practice: [[p2|Exam Q2]] [[c4|NOT(A+B(C+D))]] [[c5|NOT(A(B+C))]] [[c6|PUN A·(B‖C‖D)]] [[c7|ĀB̄+C̄D̄Ē]] [[c8|XOR]] [[p3|Exam Q3]]</p></div></section>
+<p class="pq">Practice: [[p2|Exam 1 Q2]] [[e3|Exam 2 Q3]] [[e4|Exam 2 Q4]] [[c4|NOT(A+B(C+D))]] [[c5|NOT(A(B+C))]] [[c6|PUN A·(B‖C‖D)]] [[c7|ĀB̄+C̄D̄Ē]] [[c8|XOR]] [[p3|Exam 1 Q3]]</p></div></section>
 
 <h2 class="part">Part D · The CMOS inverter</h2>
 <section class="ls" id="L14"><h2>14. Operation and the five regions</h2><div class="tx">
@@ -142,7 +142,7 @@ LESSONS = r'''
 <li>$NM_L=V_{IL}-V_{OL}=V_{IL}$, $NM_H=V_{OH}-V_{IH}=V_{DD}-V_{IH}$, equal for matched devices: $\tfrac18(3V_{DD}+2V_t)$.</li>
 <li>As explained in class: keep the input below $V_{IL}$ (reads as 0) or above $V_{IH}$ (reads as 1). Between them is the "dangerous" transition region, where noise can flip the output.</li></ul>
 {{fig:nm|VTC and noise margins (slide 27)}}
-<p class="pq">Practice: [[i1|5 V example]] [[p5|Exam Q5]]</p></div></section>
+<p class="pq">Practice: [[i1|5 V example]] [[p5|Exam 1 Q5]] [[e6|Exam 2 Q6]]</p></div></section>
 
 <section class="ls" id="L17"><h2>17. Power dissipation</h2><div class="tx">
 <ul><li>Static power ≈ 0: at steady state one transistor is always off.</li>
@@ -156,7 +156,8 @@ LESSONS = r'''
 
 <section class="ls" id="L18"><h2>18. Exam checklist</h2><div class="tx">
 <p><b>Format the professor announced:</b> six questions, two hours: two short CMOS (analysis 10 marks, synthesis 10 marks), two short amplifier, one long amplifier (CS, CG or CD), one long CMOS inverter.</p>
-<p><b>The previous final</b> had five: Q1 $g_m$/$r_o$ table (10%), Q2 read a CMOS circuit (10%), Q3 design a CMOS gate (10%), Q4 CS amplifier ac + derive + design (40%), Q5 CMOS inverter (30%).</p>
+<p><b>Previous final 1</b> had five: Q1 $g_m$/$r_o$ table (10%), Q2 read a CMOS circuit (10%), Q3 design a CMOS gate (10%), Q4 CS amplifier ac + derive + design (40%), Q5 CMOS inverter (30%).</p>
+<p><b>Previous final 2</b> had six, the announced format: Q1 the same $g_m$/$r_o$ table, Q2 source follower $R_{in}$ and $R_o$, Q3 read a CMOS circuit, Q4 design a CMOS gate, Q5 CS amplifier with an unbypassed $R_S$ (derive, calculate, increase the gain), Q6 CMOS inverter with currents and power.</p>
 <ul class="chk"><li>Q-point first, then $g_m$, $r_o$. Check saturation.</li><li>Draw the ac circuit: ground $V_{DD}$, short capacitors, π- or T-model.</li><li>Derive $R_{in}$, $A_v$, $R_o$, $A_i$ for <b>CS, CG and CD</b> with every step shown; $R_o$ without $R_L$.</li><li>State design assumptions (voltage split, $R_{G1}+R_{G2}$, $\lambda=0$ if not given) and give <b>every</b> resistor, including $R_S$. Design can be asked for CS, CG or CD.</li><li>CMOS analysis: read the PDN or PUN and write $Y$. No truth table needed.</li><li>CMOS synthesis: PDN from $\overline Y$, PUN as its dual, label every gate.</li><li>Inverter: for each input, say which region each transistor is in, write $i_{DN}=i_{DP}$, reject the root that breaks the assumption, and be ready to sketch the VTC with $V_{it}$ and the segment edges.</li><li>Finish noise-margin questions with $NM_L$ and $NM_H$, not just $V_{IL}$, $V_{IH}$.</li><li>Units: mA, kΩ, V together; mA/V for $g_m$.</li></ul></div></section>
 '''
 
