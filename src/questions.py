@@ -341,6 +341,19 @@ q(k='p5', t='Exam 1 · Q5 · CMOS inverter (VDD = 3.3 V)', part='c', src='prev',
          r'''Use the equation sheet's triode form $k[V_{OV}v_{DS}-\tfrac12v_{DS}^2]$. Both of your attempts get 3.28 V ✓''',
          r'''$k=k'(W/L)=80$ µA/V², but it cancels here because the two transistors are matched.'''])
 
+q(k='i4', t='Inverter output resistance', part='c', src='slides', ref='Slide 26 · Table 14.2', tags=['Inverter'], img=['invlo','invhi'],
+  q=r'''A CMOS inverter has $V_{DD}=5$ V, $V_{tn}=|V_{tp}|=1$ V, $k_n=k_n'(W/L)_n=0.5$ mA/V² and $k_p=k_p'(W/L)_p=0.2$ mA/V². (a) Find the output resistance when the output is low and when it is high. (b) The output is high and drives a 10 kΩ load to ground. Find $v_O$. (c) If $k_n'=2.5k_p'$, what $(W/L)_p/(W/L)_n$ makes the two resistances equal?''',
+  steps=[r'''Output low ($v_I=V_{DD}$): $Q_P$ is off and $Q_N$ is in triode with $V_{GS}=V_{DD}$ and $v_{DS}\approx0$. Drop the $\tfrac12v_{DS}^2$ term: $i_D\approx k_n(V_{DD}-V_{tn})v_{DS}$, so $Q_N$ acts as a resistor $r_{DSN}=\dfrac{1}{k_n(V_{DD}-V_{tn})}$.''',
+         r'''$r_{DSN}=\dfrac{1}{(0.5\text{m})(5-1)}=500\ \Omega$''',
+         r'''Output high ($v_I=0$): $Q_N$ is off and $Q_P$ is in triode with $V_{SG}=V_{DD}$: $r_{DSP}=\dfrac{1}{k_p(V_{DD}-|V_{tp}|)}$''',
+         r'''$r_{DSP}=\dfrac{1}{(0.2\text{m})(5-1)}=1.25$ kΩ''',
+         r'''(b) $r_{DSP}$ and the load form a divider from $V_{DD}$: $v_O=5\cdot\dfrac{10\text{k}}{10\text{k}+1.25\text{k}}=4.44$ V. (Strictly, $v_{SD}=0.56$ V is no longer tiny, so this is an estimate.)''',
+         r'''(c) Equal resistances need $k_n=k_p$: $k_n'(W/L)_n=k_p'(W/L)_p\Rightarrow\dfrac{(W/L)_p}{(W/L)_n}=\dfrac{k_n'}{k_p'}=2.5$. This is the same matching condition that puts $V_{it}$ at $V_{DD}/2$.'''],
+  a=r'''$r_{DSN}=500\ \Omega$ · $r_{DSP}=1.25$ kΩ · $v_O\approx4.44$ V · $(W/L)_p=2.5(W/L)_n$''',
+  watch=[r'''Each formula uses the transistor that is on: $Q_N$ for output low, $Q_P$ for output high. The off transistor is an open switch.''',
+         r'''$V_{GS}$ of the on transistor is the full $V_{DD}$ (input at a rail), not $V_{DD}/2$.''',
+         r'''A load current makes the output sit slightly off the rail. With no load, $v_O$ is exactly 0 or $V_{DD}$.'''])
+
 q(k='i3', t='Power: CMOS vs NMOS-resistor inverter', part='c', src='hw', ref='ADS Assignment 4', tags=['Power'], img=['pwr'],
   q=r'''$V_{DD}=5$ V, $C_L=1$ pF, input switching at $f=10$ MHz. (a) Find the dynamic power of the CMOS inverter. (b) A resistor-load NMOS inverter ($R_D=10$ kΩ) draws 0.45 mA when its output is low. Why does it burn more power?''',
   steps=[r'''$P=C_LfV_{DD}^2=(1\text{p})(10\text{M})(5)^2=0.25$ mW''',
@@ -446,6 +459,7 @@ FS = {
  'i1': ['1:c1', '1:c2', '1:c3', '1:c4', '1:seg', '1:c5', '1:c3 c5', '1:c1 c2'],
  'i2': ['qp qn', 'qp qn in', 'qn', 'qp', ''],
  'p5': ['0:qp out', '0:qn qp', '0:qp', '1:c3', '0:qn out', '1:c4', '1:seg c4', '1:c1 c2', '1:seg c1 c3 c4 c5 c2', '1:c4'],
+ 'i4': ['1:qn eq', '1:eq', '0:qp eq', '0:eq', '0:eq', '0:qp qn'],
  'i3': ['cl', 'qp qn', '', ''],
  'x1': ['rd q', 'rd rs q', 'rd', 'rs', 'q gate', 'gate', 'rs sig'],
  'x2': ['rs', 'q', 'rg', 'q rs', 'q', 'rg rs rl out', 'rs q'],

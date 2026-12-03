@@ -133,7 +133,7 @@ LESSONS = r'''
 <li>$NM_L=V_{IL}-V_{OL}=V_{IL}$, $NM_H=V_{OH}-V_{IH}=V_{DD}-V_{IH}$, equal for matched devices: $\tfrac18(3V_{DD}+2V_t)$.</li>
 <li>As explained in class: keep the input below $V_{IL}$ (reads as 0) or above $V_{IH}$ (reads as 1). Between them is the "dangerous" transition region, where noise can flip the output.</li></ul>
 {{fig:nm|VTC and noise margins (slide 27)}}
-<p class="pq">Practice: [[i1|5 V example]] [[p5|Exam 1 Q5]] [[e6|Exam 2 Q6]]</p></div></section>
+<p class="pq">Practice: [[i1|5 V example]] [[p5|Exam 1 Q5]] [[e6|Exam 2 Q6]] [[i4|Output resistance]]</p></div></section>
 
 <section class="ls" id="L17"><h2>15. Power dissipation</h2><div class="tx">
 <ul><li>Static power ≈ 0: at steady state one transistor is always off.</li>
