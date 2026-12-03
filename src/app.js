@@ -11,7 +11,7 @@ setOrig(ORIG);
 document.addEventListener('click',e=>{const b=e.target.closest('.ftg');if(!b)return;const f=b.closest('figure'),y=f.getBoundingClientRect().top;setOrig(!ORIG);scrollBy(0,f.getBoundingClientRect().top-y)});
 /* tabs */
 const tabs=[...document.querySelectorAll('.tabs button')];
-function showTab(t){tabs.forEach(b=>b.classList.toggle('on',b.dataset.t==t));document.querySelectorAll('.tab').forEach(x=>x.hidden=x.id!=t);try{localStorage.ftab=t}catch(e){}scrollTo(0,0)}
+function showTab(t){tabs.forEach(b=>b.classList.toggle('on',b.dataset.t==t));document.querySelectorAll('.tab').forEach(x=>x.hidden=x.id!=t)scrollTo(0,0)}
 tabs.forEach(b=>b.onclick=()=>showTab(b.dataset.t));
 
 /* progress + filters */
@@ -93,4 +93,4 @@ let m0;try{m0=localStorage.theme}catch(e){}sm(m0||(matchMedia('(prefers-color-sc
  $('offin').onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;close()}else if(ios){$('offins').innerHTML='In Safari tap <b>Share</b>, then <b>Add to Home Screen</b>.'}else{$('offins').innerHTML='Use your browser menu: <b>Install app</b> or <b>Add to Home screen</b>.'}};
  if(http&&top&&'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('offok').hidden=false}).catch(()=>{})}}
 
-bar();let t0;try{t0=localStorage.ftab}catch(e){}showTab(t0||'t1');filt();KX($('t1'));KX($('t3'));KX($('t4'));KX($('eq'));
+bar();showTab('t2');filt();KX($('t1'));KX($('t3'));KX($('t4'));KX($('eq'));
