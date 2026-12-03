@@ -572,7 +572,7 @@ setOrig(ORIG);
 document.addEventListener('click',e=>{const b=e.target.closest('.ftg');if(!b)return;const f=b.closest('figure'),y=f.getBoundingClientRect().top;setOrig(!ORIG);scrollBy(0,f.getBoundingClientRect().top-y)});
 /* tabs */
 const tabs=[...document.querySelectorAll('.tabs button')];
-function showTab(t){tabs.forEach(b=>b.classList.toggle('on',b.dataset.t==t));document.querySelectorAll('.tab').forEach(x=>x.hidden=x.id!=t)scrollTo(0,0)}
+function showTab(t){tabs.forEach(b=>b.classList.toggle('on',b.dataset.t==t));document.querySelectorAll('.tab').forEach(x=>x.hidden=x.id!=t);scrollTo(0,0)}
 tabs.forEach(b=>b.onclick=()=>showTab(b.dataset.t));
 
 /* progress + filters */
