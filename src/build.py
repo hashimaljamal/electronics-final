@@ -53,6 +53,7 @@ body.orig .fst{display:none}
 .cs section.nos{background:color-mix(in srgb,#d97706 10%,var(--card));border-color:color-mix(in srgb,#d97706 50%,transparent)}
 .cs section.nos h3{color:#b45309}
 :root[data-theme=dark] .cs section.nos h3{color:#fbbf24}
+.qno{color:var(--mut,#8a8f98);font-weight:500;margin-right:.15em}
 .eqs .eqr{font-size:15px}.eqp{margin:12px 0 4px;font-size:14px}h4.eqt{font:600 17px system-ui;text-transform:none;letter-spacing:0;color:var(--ink);margin:4px 0 8px}
 .eqinv figure{margin:8px 0 0}
 .eqb figure.eqf svg.dg{max-width:300px!important}.eqb figure.eqf svg.dg text{font-size:12px}.eqb figure.eqf img.orig{max-width:300px}
@@ -76,7 +77,7 @@ body = f'''</head><body>
 <button id="eqtab" aria-controls="eq" aria-expanded="false" title="Equation sheet (E)"><span class="es">Σ</span><span class="et">Equations</span></button>
 <aside id="eq" aria-label="Equation sheet" aria-hidden="true"><div class="eqh"><div><b>Electronics I (ELE 241) Final Exam Equations</b><span>Given in the final<span class="eqk"> · press E to toggle</span></span></div><button class="eqx" aria-label="Close equation sheet">×</button></div><div class="eqb">{figs(EQ)}</div></aside>
 '''
-data = '<script>const QS=' + json.dumps(Q, ensure_ascii=False) + ';const IMG=' + json.dumps(IMG) + ';</script>'
+data = '<script>const QS=' + json.dumps(sorted(Q,key=lambda q:q['part']), ensure_ascii=False) + ';const IMG=' + json.dumps(IMG) + ';</script>'
 html = head + css + extra + kcss + body + kjs + data + '<script>' + app + '</script></body></html>'
 
 open(B + '../index.html', 'w').write(html)

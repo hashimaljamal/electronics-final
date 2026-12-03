@@ -30,7 +30,7 @@ function prSum(){const g=QS.filter(q=>PR[q.k]=='got').length,r=QS.filter(q=>PR[q
 function filt(){prSum();const cur=QL[QI]&&QL[QI].k;QL=QS.filter(q=>FS.st.has(PR[q.k]||'new')&&FS.part.has(q.part)&&FS.src.has(q.src)&&q.tags.some(t=>FS.tag.has(t)));
  const j=QL.findIndex(q=>q.k==(cur||QK));QI=j<0?0:j;mkord();
  $('qcount').textContent=QL.length+' question'+(QL.length==1?'':'s');$('qsum').textContent=QL.length+(QL.length==QS.length?'':' · filtered');
- $('qsel').innerHTML=['a','c'].map(p=>{const g=QL.map((q,i)=>[q,i]).filter(([q])=>q.part==p);return g.length?`<optgroup label="${PART[p]}">${g.map(([q,i])=>`<option value="${i}">${prI(q.k)}${q.t} · ${SRCN[q.src]}</option>`).join('')}</optgroup>`:''}).join('');show()}
+ $('qsel').innerHTML=['a','c'].map(p=>{const g=QL.map((q,i)=>[q,i]).filter(([q])=>q.part==p);return g.length?`<optgroup label="${PART[p]}">${g.map(([q,i])=>`<option value="${i}">${i+1}. ${prI(q.k)}${q.t} · ${SRCN[q.src]}</option>`).join('')}</optgroup>`:''}).join('');show()}
 function mkord(){ORD=[...Array(QL.length).keys()];if(SH)for(let i=ORD.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ORD[i],ORD[j]]=[ORD[j],ORD[i]]}}
 function go2(d){const p=ORD.indexOf(QI)+d;if(p>=0&&p<ORD.length){QI=ORD[p];show()}}
 function show(){const v=$('qv'),q=QL[QI];$('qsel').value=QI;const p=ORD.indexOf(QI);
@@ -38,7 +38,7 @@ function show(){const v=$('qv'),q=QL[QI];$('qsel').value=QI;const p=ORD.indexOf(
  document.querySelectorAll('#qmode button').forEach(b=>b.classList.toggle('on',b.dataset.m==QM));
  if(!q){v.innerHTML='<div class="qempty">No questions match these filters. Tick at least one box in each group.</div>';return}
  const k=q.k;QN=q.steps.length;
- v.innerHTML=`<header class="qh"><div class="tl"><h2>${q.t}</h2><div class="pgb" role="group" aria-label="Your progress"><button data-p="got" class="${PR[k]=='got'?'on':''}">✓ Got it</button><button data-p="rev" class="${PR[k]=='rev'?'on':''}">↻ Review</button></div><div class="chips"><span class="c1">${PART[q.part]}</span><span>${SRCN[q.src]}</span>${q.tags.map(t=>`<span class="c2">${t}</span>`).join('')}<span class="c3">${q.ref}</span></div></div><div class="qtext">${q.q}</div></header>
+ v.innerHTML=`<header class="qh"><div class="tl"><h2><span class="qno">${QI+1}.</span> ${q.t}</h2><div class="pgb" role="group" aria-label="Your progress"><button data-p="got" class="${PR[k]=='got'?'on':''}">✓ Got it</button><button data-p="rev" class="${PR[k]=='rev'?'on':''}">↻ Review</button></div><div class="chips"><span class="c1">${PART[q.part]}</span><span>${SRCN[q.src]}</span>${q.tags.map(t=>`<span class="c2">${t}</span>`).join('')}<span class="c3">${q.ref}</span></div></div><div class="qtext">${q.q}</div></header>
  <div class="qb${q.img.length?'':' noimg'}">${q.img.length?`<div class="qd"><div class="in">${q.img.map(i=>fig(i)).join('')}<p class="qhint">← → keys step through · Shift + ← → change question</p></div></div>`:''}
  <div class="qs"><div class="qw"><p class="qpn" id="qpn">Practice: solve it on paper first, then press › to reveal one step at a time.</p><h3 class="qst">Solution</h3><ol class="qol">${q.steps.map((x,i)=>`<li data-i="${i+1}">${x}</li>`).join('')}</ol>
  <div class="qsn"><button id="sprev" aria-label="Previous step">‹</button><span id="scnt"></span><button id="snext" aria-label="Next step">›</button></div>
@@ -47,7 +47,7 @@ function show(){const v=$('qv'),q=QL[QI];$('qsel').value=QI;const p=ORD.indexOf(
  PIN=0;v.querySelectorAll('.qol li').forEach(li=>{li.onclick=()=>{if(QM!='s')return;const i=+li.dataset.i;PIN=PIN==i?0:i;v.querySelectorAll('.qol li').forEach(x=>x.classList.toggle('cur',+x.dataset.i==PIN));hl(PIN)};li.onmouseenter=()=>{if(QM=='s')hl(+li.dataset.i)}});
  v.querySelector('.qol').onmouseleave=()=>{if(QM=='s')hl(PIN)};
  $('sprev').onclick=()=>stepTo(SS-1);$('snext').onclick=()=>stepTo(SS+1);$('qrev').onclick=()=>stepTo(QN);
- v.querySelectorAll('.pgb button').forEach(b=>b.onclick=()=>{const p=b.dataset.p;if(PR[k]==p)delete PR[k];else PR[k]=p;prSav();v.querySelectorAll('.pgb button').forEach(x=>x.classList.toggle('on',PR[k]==x.dataset.p));const o=document.querySelector('#qsel option[value="'+QI+'"]');if(o)o.textContent=prI(k)+q.t+' · '+SRCN[q.src];prSum()});
+ v.querySelectorAll('.pgb button').forEach(b=>b.onclick=()=>{const p=b.dataset.p;if(PR[k]==p)delete PR[k];else PR[k]=p;prSav();v.querySelectorAll('.pgb button').forEach(x=>x.classList.toggle('on',PR[k]==x.dataset.p));const o=document.querySelector('#qsel option[value="'+QI+'"]');if(o)o.textContent=(QI+1)+'. '+prI(k)+q.t+' · '+SRCN[q.src];prSum()});
  stepTo(QM=='s'?QN:0);sav()}
 function hl(i){const v=$('qv'),q=QL[QI];if(!q)return;const figs=[...v.querySelectorAll('.qd figure.ph')];
  figs.forEach(f=>{f.classList.remove('fdim');const st=f.querySelector('.fst');if(st)st.hidden=true;const sv=f.querySelector('svg.dg');if(sv){sv.classList.remove('hl');sv.querySelectorAll('[data-s]').forEach(g=>g.classList.remove('nw','dm'))}});
