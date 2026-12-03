@@ -85,6 +85,14 @@ q(k='a3', t='Roles of the CS components', part='a', src='class', ref='Rec 21 · 
          r'''$C_S$: shorts $R_S$ for ac, which gives a higher voltage gain.'''],
   a=r'''Bias · stability · I→V · block DC in · block DC out · higher gain''')
 
+q(k='a8', t='What makes CS, CG and CD "common"?', part='a', src='class', ref='Slide 22 · stressed in class ("learn/understand")', tags=['CG / CD','CS amplifier'], img=['cfg'],
+  q=r'''Explain what the word "common" means in common source, common gate and common drain. For each, say where the input goes in, where the output comes out, and which terminal is common.''',
+  steps=[r'''"Common" is the terminal shared by the input and the output: it sits at ac ground, so both signals are measured from it.''',
+         r'''<b>Common source (CS):</b> input at the gate, output at the drain, source common (grounded or bypassed). Inverting, high gain.''',
+         r'''<b>Common gate (CG):</b> input at the source, output at the drain, gate common (grounded or bypassed with $C_G$). Non-inverting, low $R_{in}=1/g_m$.''',
+         r'''<b>Common drain (CD, source follower):</b> input at the gate, output at the source, drain common ($V_{DD}$ is ac ground). Gain just under 1, low $R_o$: a buffer.'''],
+  a=r'''CS: source common · CG: gate common · CD: drain common (the terminal that is in both the input and output loops, at ac ground)''')
+
 q(k='a4', t='CS amplifier: derive Rin, Av, Ro, Ai', part='a', src='class', ref='Rec 20 · 22:00 and Rec 21 · 18:40', tags=['CS amplifier'], img=['a_csd','csac'],
   q=r'''Common-source amplifier with divider bias $R_1,R_2$ (= $R_{G1},R_{G2}$), coupling capacitors, load $R_L$, source $v_{sig}$ with $R_{sig}$. Draw the ac equivalent and derive $R_{in}$, $A_v$, $R_o$, $A_i$.''',
   steps=[r'''ac circuit: kill DC sources ($V_{DD}\to$ ground), short the capacitors, replace the MOSFET with the π-model.''',

@@ -4,7 +4,7 @@ LESSONS = r'''
 <div class="tip"><b>The final, in the professor's words (end of Lecture 24):</b> six questions in the full two hours, on everything after Midterm 2, but you need to know the MOSFET well.
 <ul><li><b>Two short CMOS questions, 10 marks each:</b> one <i>analysis</i> (given a circuit, find $Y$ from the PUN or PDN) and one <i>synthesis</i> (given an expression, design the circuit).</li>
 <li><b>Two short amplifier questions.</b> In Lecture 22 he said "one or two questions, 50 marks" will come from the amplifier chapter: analysis of CS, CG and CD (all four parameters) <b>and design</b> of CS, CG or CD.</li>
-<li><b>One long amplifier problem</b> (about 30 minutes): derive $R_{in}$, $A_v$, $R_o$, $A_i$, then calculate them. It can be <b>common source, common gate or common drain</b>.</li>
+<li><b>One long amplifier problem</b> (about 30 minutes; a classmate's notes from class say "big 30% questions are from this chapter"): derive $R_{in}$, $A_v$, $R_o$, $A_i$, then calculate them. It can be <b>common source, common gate or common drain</b>.</li>
 <li><b>One long digital question</b> on the CMOS inverter: "I will give you different inputs and I'll ask you to produce the outputs".</li></ul></div>
 <div class="toc"><div><b>Part A · Biasing</b><a href="#L1">1 DC analysis recap</a><a href="#L2">2 Gate tied to drain, current sources</a><a href="#L3">3 Current mirror</a></div>
 <div><b>Part B · Amplifiers</b><a href="#L4">4 VTC and the Q-point</a><a href="#L5">5 Small-signal: gm and ro</a><a href="#L6">6 π and T models</a><a href="#L7">7 Amplifier parameters</a><a href="#L8">8 Common-source amplifier</a><a href="#L9">9 RS, CG and CD</a><a href="#L10">10 Amplifier design</a></div>
@@ -59,7 +59,7 @@ LESSONS = r'''
 <section class="ls" id="L7"><h2>7. Amplifier parameters and the ac procedure</h2><div class="tx">
 <ol><li><b>$R_{in}$</b>: resistance seen by the source.</li><li><b>$A_v=v_o/v_{sig}$</b>: voltage gain.</li><li><b>$R_o$</b>: resistance seen by the load with $v_{sig}=0$.</li><li><b>$A_i=i_L/i_{sig}$</b>: current gain.</li></ol>
 <p><b>ac analysis, in order:</b></p>
-<ol><li>Find the Q-point (DC) and from it $g_m$ and $r_o$.</li><li>Kill all DC sources (voltage source → short to ground, current source → open).</li><li>Short-circuit the capacitors ($X_C=1/\omega C\approx0$).</li><li>Replace the MOSFET with its small-signal model.</li><li>Redraw the ac circuit.</li><li>Derive, then calculate, $R_{in}$, $A_v$, $R_o$, $A_i$.</li></ol>
+<ol><li>Find the Q-point (DC) and from it $g_m$ and $r_o$.</li><li>Kill all DC sources (voltage source → short to ground, current source → open). This is superposition: DC and ac are analysed separately.</li><li>Short-circuit the capacitors ($X_C=1/\omega C\approx0$).</li><li>Replace the MOSFET with its small-signal model.</li><li>Redraw the ac circuit.</li><li>Derive, then calculate, $R_{in}$, $A_v$, $R_o$, $A_i$.</li></ol>
 {{fig:cfg|The three MOSFET configurations (slide 22)}}</div></section>
 
 <section class="ls" id="L8"><h2>8. Common-source amplifier</h2><div class="tx">
@@ -75,10 +75,11 @@ LESSONS = r'''
 <tr><td>CS + $R_s$</td><td>$\infty$ ($R_G$)</td><td>$-\dfrac{g_m(R_D\|R_L)}{1+g_mR_s}$</td><td>$R_D$</td><td>Stable but less gain</td></tr>
 <tr><td>CG</td><td>$1/g_m$</td><td>$+g_m(R_D\|R_L)$</td><td>$R_D$</td><td>Low-$R_{in}$ input</td></tr>
 <tr><td>CD</td><td>$\infty$ ($R_G$)</td><td>$\dfrac{R_L}{R_L+1/g_m}\lesssim1$</td><td>$1/g_m$</td><td>Buffer</td></tr></table>
+<p><b>What makes them "common":</b> the terminal shared by the input and the output, held at ac ground. CS: source common (input gate, output drain). CG: gate common (input source, output drain). CD: drain common (input gate, output source). The class notes stress this ("learn/understand").</p>
 <p class="mut">$r_o$ neglected. Multiply by $\frac{R_{in}}{R_{in}+R_{sig}}$ for the overall gain $v_o/v_{sig}$. With the class bias circuits: CG has $R_{in}=R_S\|\frac1{g_m}$; CD has $R_L\to R_S\|R_L$ and $R_o=R_S\|\frac1{g_m}$.</p>
 <p class="tip">The professor set CG and CD as take-home problems and said the final's long amplifier problem "can be common source, common gate or common drain". The practice tab has full $R_{in}$, $A_v$, $R_o$, $A_i$ derivations for both class circuits.</p>
 {{fig:csrs|CS with source resistance, T-model (slide 26)}}{{fig:cg|Common gate (slide 28)}}{{fig:cd|Common drain / source follower (slide 30)}}
-<p class="pq">Practice: [[s1|CS with RS]] [[h25|HW 6.25]] [[s2|Common gate]] [[h82|HW 6.82]] [[s3|Common drain]] [[e2|Exam 2 Q2]] [[e5|Exam 2 Q5]]</p></div></section>
+<p class="pq">Practice: [[a8|What is "common"?]] [[s1|CS with RS]] [[h25|HW 6.25]] [[s2|Common gate]] [[h82|HW 6.82]] [[s3|Common drain]] [[e2|Exam 2 Q2]] [[e5|Exam 2 Q5]]</p></div></section>
 
 <section class="ls" id="L10"><h2>10. Amplifier design</h2><div class="tx">
 <ol><li>Approximate the gain: with $r_o=\infty$, $R_L\gg R_D$, $R_{in}\gg R_{sig}$: $A_v\approx-g_mR_D$. A single MOSFET stage usually gives a gain below about 15; more needs two cascaded stages.</li>
@@ -104,7 +105,8 @@ LESSONS = r'''
 <li><b>PDN</b> (NMOS, to ground) realises $\overline Y$ in the true inputs: series = AND, parallel = OR.</li>
 <li><b>PUN</b> (PMOS, to $V_{DD}$) realises $Y$ in the complemented inputs: series = AND, parallel = OR of $\bar A,\bar B,\dots$</li>
 <li>PUN and PDN are duals: swap series ↔ parallel. Exactly one of them conducts for every input, so there is no static current.</li>
-<li>An $n$-input gate needs $2n$ transistors.</li></ul>
+<li>An $n$-input gate needs $2n$ transistors.</li>
+<li>Quick rule for writing the output: for the <b>PDN</b>, put the bar over the <b>whole</b> expression ($Y=\overline{A+B}$); for the <b>PUN</b>, put the bar over <b>each letter</b> ($Y=\bar A\cdot\bar B$).</li></ul>
 {{fig:pdn|PDN examples (slide 10)}}{{fig:pun|PUN examples (slide 11)}}{{fig:nor|CMOS NOR (slide 13)}}{{fig:nand|CMOS NAND (slide 14)}}
 <p class="pq">Practice: [[c2|NOR]] [[c3|NAND]]</p></div></section>
 
@@ -125,6 +127,7 @@ LESSONS = r'''
 <tr><td>⑤</td><td>$V_{it}\lt v_I\lt V_{DD}-|V_{tp}|$</td><td>triode</td><td>sat</td><td>solve $i_{DN}=i_{DP}$</td></tr>
 <tr><td>②</td><td>$v_I\ge V_{DD}-|V_{tp}|$</td><td>triode</td><td>off</td><td>0</td></tr></table>
 <ul><li>Use $V_{GSn}=v_I$, $V_{SGp}=V_{DD}-v_I$, $V_{DSn}=v_O$, $V_{SDp}=V_{DD}-v_O$.</li>
+<li>Picking the root: in region ③ (input just above $V_{tn}$) the output is still close to $V_{DD}$; in region ⑤ it is close to 0. Keep the root that also satisfies the triode condition.</li>
 <li>At either end the current is zero: $V_{OH}=V_{DD}$, $V_{OL}=0$, rail to rail.</li>
 <li>Output resistance: $r_{DSN}=1/[k_n(V_{DD}-V_{tn})]$ when low, $r_{DSP}=1/[k_p(V_{DD}-|V_{tp}|)]$ when high.</li></ul>
 {{fig:inv|The CMOS inverter (slide 22)}}{{fig:invvtc|VTC with the regions (slide 25)}}{{fig:invlo|vI low (slide 23)}}{{fig:invhi|vI high (slide 24)}}</div></section>
