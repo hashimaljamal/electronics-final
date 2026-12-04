@@ -26,11 +26,11 @@ const ALL={st:Object.keys(PRS),part:['a','c'],src:Object.keys(SRCN),tag:TAGS};
 function bar(){const fs=(g,lg,lab)=>`<fieldset${g=='tag'?' class="ft"':''}><legend>${lg}</legend>${ckb(g,'*','All',FS[g].size==ALL[g].length)}${ALL[g].map(v=>ckb(g,v,lab(v),FS[g].has(v))).join('')}${g=='st'?'<span class="prc" id="prc"></span>':''}</fieldset>`;
  $('qbar').innerHTML=fs('part','Part',v=>PART[v])+fs('src','Source',v=>SRCN[v])+fs('st','Progress',v=>(v=='got'?'✓ ':v=='rev'?'↻ ':'')+PRS[v])+fs('tag','Topic',v=>v)+'<span class="qcount" id="qcount"></span>'}
 $('qbar').addEventListener('change',e=>{const i=e.target,g=i.dataset.g,v=i.value;if(!g)return;if(v=='*')ALL[g].forEach(x=>i.checked?FS[g].add(x):FS[g].delete(x));else i.checked?FS[g].add(v):FS[g].delete(v);bar();filt()});
-function prSum(){const g=QS.filter(q=>PR[q.k]=='got').length,r=QS.filter(q=>PR[q.k]=='rev').length,e=$('prc');if(e)e.textContent=`${g} ✓ got it · ${r} ↻ review · ${QS.length-g-r} not started`;$('qfp').style.width=(g/QS.length*100)+'%'}
+function prSum(){const g=QS.filter(q=>PR[q.k]=='got').length,r=QS.filter(q=>PR[q.k]=='rev').length,e=$('prc');if(e)e.textContent=`${g} ✓ got it · ${r} ↻ review · ${QS.length-g-r} not started`;$('qfp').style.width=(g/QS.length*100)+'%';$('qfn').textContent='✓ '+g+' / '+QS.length;document.querySelectorAll('#qsel optgroup').forEach(o=>{const p=o.dataset.p,a=QS.filter(q=>q.part==p);o.label=PART[p]+' · ✓ '+a.filter(q=>PR[q.k]=='got').length+' / '+a.length})}
 function filt(){prSum();const cur=QL[QI]&&QL[QI].k;QL=QS.filter(q=>FS.st.has(PR[q.k]||'new')&&FS.part.has(q.part)&&FS.src.has(q.src)&&q.tags.some(t=>FS.tag.has(t)));
  const j=QL.findIndex(q=>q.k==(cur||QK));QI=j<0?0:j;mkord();
  $('qcount').textContent=QL.length+' question'+(QL.length==1?'':'s');$('qsum').textContent=QL.length+(QL.length==QS.length?'':' · filtered');
- $('qsel').innerHTML=['a','c'].map(p=>{const g=QL.map((q,i)=>[q,i]).filter(([q])=>q.part==p);return g.length?`<optgroup label="${PART[p]}">${g.map(([q,i])=>`<option value="${i}">${i+1}. ${prI(q.k)}${q.t} · ${SRCN[q.src]}</option>`).join('')}</optgroup>`:''}).join('');show()}
+ $('qsel').innerHTML=['a','c'].map(p=>{const g=QL.map((q,i)=>[q,i]).filter(([q])=>q.part==p);return g.length?`<optgroup data-p="${p}" label="${PART[p]}">${g.map(([q,i])=>`<option value="${i}">${i+1}. ${prI(q.k)}${q.t} · ${SRCN[q.src]}</option>`).join('')}</optgroup>`:''}).join('');prSum();show()}
 function mkord(){ORD=[...Array(QL.length).keys()];if(SH)for(let i=ORD.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ORD[i],ORD[j]]=[ORD[j],ORD[i]]}}
 function go2(d){const p=ORD.indexOf(QI)+d;if(p>=0&&p<ORD.length){QI=ORD[p];show()}}
 function show(){const v=$('qv'),q=QL[QI];$('qsel').value=QI;const p=ORD.indexOf(QI);
